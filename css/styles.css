@@ -4928,3 +4928,20 @@ html {
     .hidden {
     display: none;
 }
+
+
+/* Effetto sfondo nero e lettere bianche scritta inizia il tuo percorso index*/
+
+    .btn--nero {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    border-color: #000000 !important;
+}
+
+/* Effetto quando passi sopra con il mouse */
+.btn--nero:hover {
+    background-color: #333333 !important; /* Un grigio molto scuro */
+    color: #ffffff !important;
+    border-color: #333333 !important;
+}
+
