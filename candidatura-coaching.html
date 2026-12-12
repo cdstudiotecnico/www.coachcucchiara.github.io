@@ -1,38 +1,17 @@
 <!DOCTYPE html>
 <html lang="it-IT"> 
 <head>
+  <script src="privacy-consent.js" data-gtm="GTM-PX8LLZXB" data-analytics="yes" data-private="yes"></script>
 
-     <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PX8LLZXB');</script>
-<!-- End Google Tag Manager -->
 
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-17959546156"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+     
 
-  gtag('config', 'AW-17959546156');
-</script>
+    
 
-<script>
-function gtag_report_conversion() {
-  gtag('event', 'conversion', {
-    'send_to': 'AW-17959546156/5WK-COPfmPobEKza4_NC',
-    'value': 1.0,
-    'currency': 'EUR',
-    'event_callback': function() {}
-  });
-  return true;
-}
-</script>
 
-<meta charset="UTF-8">
+
+<meta name="referrer" content="no-referrer">
+  <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Candidatura Running Coaching Online | Preparazione 5 km, 10 km e Mezza Maratona – Coach Cucchiara</title>
@@ -391,7 +370,9 @@ La presente attività professionale non si assume alcuna responsabilità in caso
 
 <input type="hidden" name="_subject" value="Nuova candidatura Running Coaching">
 
-<button type="submit" onclick="return gtag_report_conversion();">
+<div style="margin:20px 0;font-size:14px;line-height:1.5"><label style="display:flex;align-items:flex-start;gap:10px;font-size:14px"><input type="checkbox" name="consenso_dati_salute" value="si" required style="appearance:auto;width:20px;height:20px;flex:none;margin:3px 0"> Acconsento espressamente al trattamento delle informazioni relative alla salute e all’idoneità fisica che comunico, esclusivamente per valutare la candidatura e predisporre un percorso di coaching adeguato. Posso revocare il consenso contattando il titolare. Ho letto l’<a href="privacy.html">informativa privacy</a>.</label></div>
+<p id="cd-form-status" role="status" aria-live="polite"></p>
+<button type="submit">
 Invia al Coach
 </button>
 
@@ -423,172 +404,24 @@ Mezza Maratona, Maratona, Ultramaratona e Trail attraverso disciplina, monitorag
 </div>
 
 <script>
-document.addEventListener("DOMContentLoaded", function() {
-
-    const problemiFisici = document.getElementById("problemiFisici");
-    const dettagliFisici = document.getElementById("dettagliFisici");
-
-    const problemiAlimentari = document.getElementById("problemiAlimentari");
-    const dettagliAlimentari = document.getElementById("dettagliAlimentari");
-
-    const certificatoMedico = document.getElementById("certificatoMedico");
-    const avvisoCertificato = document.getElementById("avvisoCertificato");
-    const submitButton = document.querySelector("button");
-
-    // Mostra/Nasconde dettagli problemi fisici
-    problemiFisici.addEventListener("change", function() {
-        dettagliFisici.classList.toggle("hidden", this.value !== "Si");
+  document.addEventListener('DOMContentLoaded',()=>{
+    const form=document.getElementById('coachingForm'), button=form.querySelector('button[type="submit"]');
+    const physical=document.getElementById('problemiFisici'), food=document.getElementById('problemiAlimentari'), cert=document.getElementById('certificatoMedico'), anti=document.getElementById('antidoping'), signature=document.getElementById('firmaCertificato');
+    const byId=id=>document.getElementById(id); let sending=false;
+    function refresh(){
+      for(const [field,id] of [[physical,'dettagliFisici'],[food,'dettagliAlimentari']]) {const el=byId(id);el.classList.toggle('hidden',field.value!=='Si');el.disabled=field.value!=='Si';}
+      byId('avvisoCertificato').classList.toggle('hidden',cert.value!=='No');byId('dichiarazioneCertificato').classList.toggle('hidden',cert.value!=='Si');signature.required=cert.value==='Si';signature.disabled=cert.value!=='Si';
+      byId('avvisoAntidoping').classList.toggle('hidden',anti.value!=='Si');button.disabled=sending||cert.value==='No'||anti.value==='Si';button.style.opacity=button.disabled?'0.5':'1';button.style.cursor=button.disabled?'not-allowed':'pointer';
+    }
+    [physical,food,cert,anti].forEach(el=>el.addEventListener('change',refresh));refresh();
+    form.addEventListener('submit',async e=>{
+      e.preventDefault();if(sending||cert.value!=='Si'||anti.value!=='No'||!signature.value.trim()||!form.reportValidity())return;
+      const status=byId('cd-form-status');sending=true;refresh();status.textContent='Invio in corso…';
+      try{const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Invio non riuscito');status.textContent='Candidatura ricevuta.';const target=window.CDPrivacy.markSuccess('coaching_application_success','candidatura-ricevuta.html');form.reset();location.assign(target);}
+      catch(_){sending=false;refresh();status.textContent='Invio non riuscito. Controlla la connessione e riprova.';}
     });
-
-    // Mostra/Nasconde dettagli problemi alimentari
-    problemiAlimentari.addEventListener("change", function() {
-        dettagliAlimentari.classList.toggle("hidden", this.value !== "Si");
-    });
-
-    // Controllo certificato medico
-    certificatoMedico.addEventListener("change", function() {
-        if (this.value === "No") {
-            avvisoCertificato.classList.remove("hidden");
-            submitButton.disabled = true;
-            submitButton.style.opacity = "0.5";
-            submitButton.style.cursor = "not-allowed";
-        } else {
-            avvisoCertificato.classList.add("hidden");
-            submitButton.disabled = false;
-            submitButton.style.opacity = "1";
-            submitButton.style.cursor = "pointer";
-        }
-    });
-
-
-});
-
-// Reset scroll
-if ('scrollRestoration' in history) {
-    history.scrollRestoration = 'manual';
-}
-
-window.addEventListener('load', function() {
-    window.scrollTo(0, 0);
-});
-</script>
-
- <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PX8LLZXB"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->  
-
-<script>
-document.addEventListener("DOMContentLoaded", function() {
-    const problemiFisici = document.getElementById("problemiFisici");
-    const dettagliFisici = document.getElementById("dettagliFisici");
-
-    const problemiAlimentari = document.getElementById("problemiAlimentari");
-    const dettagliAlimentari = document.getElementById("dettagliAlimentari");
-
-    const certificatoMedico = document.getElementById("certificatoMedico");
-    const avvisoCertificato = document.getElementById("avvisoCertificato");
-    const dichiarazioneCertificato = document.getElementById("dichiarazioneCertificato");
-    const firmaCertificato = document.getElementById("firmaCertificato");
-
-    const antidopingSelect = document.getElementById("antidoping");
-    const avvisoAntidoping = document.getElementById("avvisoAntidoping");
-
-    const form = document.querySelector("form");
-    const submitButton = form.querySelector('button[type="submit"]');
-
-    if (problemiFisici && dettagliFisici) {
-        problemiFisici.addEventListener("change", function() {
-            dettagliFisici.classList.toggle("hidden", this.value !== "Si");
-        });
-    }
-
-    if (problemiAlimentari && dettagliAlimentari) {
-        problemiAlimentari.addEventListener("change", function() {
-            dettagliAlimentari.classList.toggle("hidden", this.value !== "Si");
-        });
-    }
-
-    if (certificatoMedico) {
-        certificatoMedico.addEventListener("change", function() {
-            if (this.value === "No") {
-                avvisoCertificato.classList.remove("hidden");
-                dichiarazioneCertificato.classList.add("hidden");
-                firmaCertificato.removeAttribute("required");
-                firmaCertificato.value = "";
-                submitButton.disabled = true;
-                submitButton.style.opacity = "0.5";
-                submitButton.style.cursor = "not-allowed";
-            } else if (this.value === "Si") {
-                dichiarazioneCertificato.classList.remove("hidden");
-                avvisoCertificato.classList.add("hidden");
-                firmaCertificato.setAttribute("required", "required");
-                submitButton.disabled = false;
-                submitButton.style.opacity = "1";
-                submitButton.style.cursor = "pointer";
-            } else {
-                avvisoCertificato.classList.add("hidden");
-                dichiarazioneCertificato.classList.add("hidden");
-                firmaCertificato.removeAttribute("required");
-                firmaCertificato.value = "";
-                submitButton.disabled = false;
-                submitButton.style.opacity = "1";
-                submitButton.style.cursor = "pointer";
-            }
-        });
-    }
-
-    if (antidopingSelect) {
-        antidopingSelect.addEventListener("change", function() {
-            if (this.value === "Si") {
-                avvisoAntidoping.classList.remove("hidden");
-                submitButton.disabled = true;
-                submitButton.style.opacity = "0.5";
-                submitButton.style.cursor = "not-allowed";
-            } else {
-                avvisoAntidoping.classList.add("hidden");
-                submitButton.disabled = false;
-                submitButton.style.opacity = "1";
-                submitButton.style.cursor = "pointer";
-            }
-        });
-    }
-
-    if (form) {
-        form.addEventListener("submit", function(e) {
-            const certificato = certificatoMedico.value;
-            const firma = firmaCertificato.value.trim();
-            const antidoping = antidopingSelect ? antidopingSelect.value : "";
-
-            if (certificato === "Si" && firma === "") {
-                e.preventDefault();
-                alert("Per proseguire è necessario inserire nome e cognome come autodichiarazione.");
-                firmaCertificato.focus();
-                return;
-            }
-
-            if (certificato === "No") {
-                e.preventDefault();
-                alert("Non è possibile inviare la candidatura senza certificato medico agonistico in corso di validità.");
-                return;
-            }
-
-            if (antidoping === "Si") {
-                e.preventDefault();
-                alert("Per etica professionale e nel rispetto dei valori che guidano la nostra attività, non è possibile avviare programmi di allenamento con soggetti sottoposti a vincoli, prescrizioni o procedimenti in materia di antidoping.");
-                return;
-            }
-        });
-    }
-});
-
-if ('scrollRestoration' in history) {
-    history.scrollRestoration = 'manual';
-}
-
-window.addEventListener('load', function() {
-    window.scrollTo(0, 0);
-});
+  });
+  if ('scrollRestoration' in history) history.scrollRestoration='manual';
 </script>
      
 </body>
