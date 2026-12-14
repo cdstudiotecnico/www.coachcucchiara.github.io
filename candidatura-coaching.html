@@ -142,10 +142,24 @@ button:hover {
 }
 
 @media (max-width: 768px) {
-    .two-columns {
-        grid-template-columns: 1fr;
+    .container {
+        padding: 48px 16px 80px;
     }
-
+    .section {
+        padding: 20px 16px;
+        min-width: 0;
+    }
+    .two-columns {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .field-group {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    input, select, textarea {
+        box-sizing: border-box;
+        min-width: 0;
+        font-size: 16px;
+    }
     h1 {
         font-size: 30px;
     }
