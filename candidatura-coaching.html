@@ -185,7 +185,7 @@ Running Coaching Personalizzato in tutta Italia
 </h2>
 <div class="subtitle">
 Compila il modulo in modo completo e veritiero.  
-Le informazioni raccolte sono indispensabili per costruire un programma personalizzato serio, strutturato e coerente con i tuoi obiettivi.
+Le informazioni raccolte sono indispensabili per costruire un programma personalizzato serio, strutturato e coerente con i tuoi obiettivi.<br><br><strong>Prima di iniziare:</strong> il Running Coaching è un servizio personalizzato a pagamento. Per candidarti è necessario un certificato medico agonistico in corso di validità e il rispetto dei requisiti etici indicati nel modulo. La candidatura sarà valutata personalmente dal Coach.
 </div>
 
 <form id="coachingForm" action="https://formspree.io/f/mojnwygb" method="POST">
@@ -194,11 +194,11 @@ Le informazioni raccolte sono indispensabili per costruire un programma personal
 <h2>Dati Anagrafici</h2>
 <div class="field-group">
 
-<label>Nome e Cognome</label>
-<input type="text" name="nome" required>
+<label for="coaching-nome">Nome e Cognome</label>
+<input id="coaching-nome" type="text" name="nome" autocomplete="name" required>
 
-<label>Data di nascita</label>
-<input type="date" name="data_nascita" required>
+<label for="coaching-nascita">Data di nascita</label>
+<input id="coaching-nascita" type="date" name="data_nascita" autocomplete="bday" required>
 
 <label>Codice Fiscale</label>
 <input type="text" name="codice_fiscale" required>
@@ -212,14 +212,14 @@ Le informazioni raccolte sono indispensabili per costruire un programma personal
 <label>Città di Residenza</label>
 <input type="text" name="città" required>
 
-<label>CAP Città di Residenza</label>
-<input type="text" name="CAP" required>
+<label for="coaching-cap">CAP Città di Residenza</label>
+<input id="coaching-cap" type="text" name="CAP" autocomplete="postal-code" inputmode="numeric" required>
 
-<label>Cellulare</label>
-<input type="tel" name="telefono" required>
+<label for="coaching-telefono">Cellulare</label>
+<input id="coaching-telefono" type="tel" name="telefono" autocomplete="tel" required>
 
-<label>E-mail</label>
-<input type="email" name="email" required>
+<label for="coaching-email">E-mail</label>
+<input id="coaching-email" type="email" name="email" autocomplete="email" required>
 
 </div>
 </div>
