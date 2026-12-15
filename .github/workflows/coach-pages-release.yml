@@ -1,0 +1,93 @@
+name: Coach Pages release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Test and package only (never publish)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: coach-pages-release
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions:
+      pages: read
+    outputs:
+      release: ${{ steps.source.outputs.release }}
+      package: ${{ steps.source.outputs.package }}
+    steps:
+      - name: Read current GitHub Pages publishing source
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRY_RUN: ${{ inputs.dry_run || false }}
+        run: |
+          set -euo pipefail
+          curl --silent --show-error --fail --max-time 25 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/pages" > "$RUNNER_TEMP/coach-pages.json"
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          site = json.loads((Path(os.environ["RUNNER_TEMP"]) / "coach-pages.json").read_text())
+          mode = site.get("build_type")
+          if mode not in {"legacy", "workflow"}:
+              raise SystemExit("Pages source could not be verified; no publication is allowed.")
+          dry_run = os.environ.get("DRY_RUN") == "true"
+          release = mode == "workflow" and not dry_run
+          if release and (site.get("cname") != "www.coachcucchiara.it" or site.get("https_enforced") is not True):
+              raise SystemExit("The expected custom domain and HTTPS must be configured before production publication.")
+          if mode == "legacy":
+              source = site.get("source") or {}
+              print(f"Pages build_type=legacy; branch source {source.get('branch', 'unknown')} {source.get('path', '')}. Production deploy skipped.")
+          elif dry_run:
+              print("Pages build_type=workflow; dry run requested. Production deploy skipped.")
+          else:
+              print("Pages build_type=workflow; expected domain and HTTPS verified. Publication requires all tests.")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"release={str(release).lower()}", file=out)
+              print(f"package={str(release or dry_run).lower()}", file=out)
+          PY
+  quality:
+    needs: prepare
+    if: needs.prepare.outputs.package == 'true'
+    uses: ./.github/workflows/site-quality.yml
+  package:
+    needs: [prepare, quality]
+    if: needs.prepare.outputs.package == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Package website only
+        run: |
+          mkdir public
+          cp -- *.html *.js CNAME robots.txt sitemap.xml humans.txt site.webmanifest *.png *.ico public/
+          cp -r -- css fonts images js public/
+          test "$(cat public/CNAME)" = www.coachcucchiara.it
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: 'public'
+  deploy:
+    needs: [prepare, package]
+    if: github.ref == 'refs/heads/main' && needs.prepare.outputs.release == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        id: deployment
