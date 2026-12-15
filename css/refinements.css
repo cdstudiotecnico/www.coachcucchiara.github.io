@@ -50,3 +50,7 @@ body.menu-is-open .coach-whatsapp,body:has(#cd-consent:not([hidden])) .coach-wha
 /* Mobile audit: footer contrast */
 .s-footer .attention-getter,.s-footer__legal,.s-footer__legal p,.s-footer .footer-copy{color:#d4d6d4}
 .s-footer .link-list a,.s-footer__legal a{color:#eee}
+
+/* Accessible contrast on the dark footer. */
+.s-footer .attention-getter,.s-footer .footer-copy,.s-footer .s-footer__legal,.s-footer .link-list a{color:#e6e6e6}
+.s-footer .link-list a:hover,.s-footer .link-list a:focus-visible{color:#fff}
