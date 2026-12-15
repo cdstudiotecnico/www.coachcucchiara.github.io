@@ -214,17 +214,17 @@ Le informazioni raccolte sono indispensabili per costruire un programma personal
 <label for="coaching-nascita">Data di nascita</label>
 <input id="coaching-nascita" type="date" name="data_nascita" autocomplete="bday" required>
 
-<label>Codice Fiscale</label>
-<input type="text" name="codice_fiscale" required>
+<label for="coaching-codice-fiscale">Codice Fiscale</label>
+<input id="coaching-codice-fiscale" type="text" name="codice_fiscale" required>
 
-<label>Indirizzo di Residenza</label>
-<input type="text" name="nome via/c.da/piazza residenza" required>
+<label for="coaching-nome-via-c-da-piazza-residenza">Indirizzo di Residenza</label>
+<input id="coaching-nome-via-c-da-piazza-residenza" type="text" name="nome via/c.da/piazza residenza" required>
      
-<label>Numero Civico Residenza</label>
-<input type="text" name="numero civico" required>
+<label for="coaching-numero-civico">Numero Civico Residenza</label>
+<input id="coaching-numero-civico" type="text" name="numero civico" required>
 
-<label>Città di Residenza</label>
-<input type="text" name="città" required>
+<label for="coaching-citta">Città di Residenza</label>
+<input id="coaching-citta" type="text" name="città" required>
 
 <label for="coaching-cap">CAP Città di Residenza</label>
 <input id="coaching-cap" type="text" name="CAP" autocomplete="postal-code" inputmode="numeric" required>
@@ -242,12 +242,12 @@ Le informazioni raccolte sono indispensabili per costruire un programma personal
 <h2>Dati Fisici</h2>
 <div class="two-columns">
 <div>
-<label>Altezza (cm)</label>
-<input type="number" name="altezza" required>
+<label for="coaching-altezza">Altezza (cm)</label>
+<input id="coaching-altezza" type="number" name="altezza" required>
 </div>
 <div>
-<label>Peso (kg)</label>
-<input type="number" name="peso" required>
+<label for="coaching-peso">Peso (kg)</label>
+<input id="coaching-peso" type="number" name="peso" required>
 </div>
 </div>
 </div>
@@ -256,14 +256,14 @@ Le informazioni raccolte sono indispensabili per costruire un programma personal
 <h2>Disponibilità Allenamento</h2>
 <div class="field-group">
 
-<label>Giorni disponibili a settimana</label>
-<input type="number" name="giorni_settimana" required>
+<label for="coaching-giorni-settimana">Giorni disponibili a settimana</label>
+<input id="coaching-giorni-settimana" type="number" name="giorni_settimana" required>
 
-<label>Tempo disponibile per ogni giornata (es. 60 min)</label>
-<input type="text" name="tempo_giorno" required>
+<label for="coaching-tempo-giorno">Tempo disponibile per ogni giornata (es. 60 min)</label>
+<input id="coaching-tempo-giorno" type="text" name="tempo_giorno" required>
 
-<label>Giorni preferiti durante la settimana</label>
-<input type="text" name="giorni_preferiti" placeholder="Es. Lunedì, Mercoledì, Venerdì" required>
+<label for="coaching-giorni-preferiti">Giorni preferiti durante la settimana</label>
+<input id="coaching-giorni-preferiti" type="text" name="giorni_preferiti" placeholder="Es. Lunedì, Mercoledì, Venerdì" required>
 
 </div>
 </div>
@@ -272,25 +272,25 @@ Le informazioni raccolte sono indispensabili per costruire un programma personal
 <h2>Idoneità Fisica, Condizioni e Requisiti Etici</h2>
 <div class="field-group">
 
-<label>Hai problemi fisici?</label>
+<label for="problemiFisici">Hai problemi fisici?</label>
 <select id="problemiFisici" name="problemi_fisici" required>
 <option value="">Seleziona</option>
 <option value="No">No</option>
 <option value="Si">Si</option>
 </select>
 
-<textarea id="dettagliFisici" name="dettagli_fisici" placeholder="Descrivi eventuali problematiche fisiche" class="hidden"></textarea>
+<textarea aria-label="Descrivi eventuali problematiche fisiche" id="dettagliFisici" name="dettagli_fisici" placeholder="Descrivi eventuali problematiche fisiche" class="hidden"></textarea>
 
-<label>Hai problematiche alimentari?</label>
+<label for="problemiAlimentari">Hai problematiche alimentari?</label>
 <select id="problemiAlimentari" name="problemi_alimentari" required>
 <option value="">Seleziona</option>
 <option value="No">No</option>
 <option value="Si">Si</option>
 </select>
 
-<textarea id="dettagliAlimentari" name="dettagli_alimentari" placeholder="Descrivi eventuali problematiche alimentari" class="hidden"></textarea>
+<textarea aria-label="Descrivi eventuali problematiche alimentari" id="dettagliAlimentari" name="dettagli_alimentari" placeholder="Descrivi eventuali problematiche alimentari" class="hidden"></textarea>
 
-<label>Soggetto a vincoli, prescrizioni o procedimenti in materia di antidoping?</label>
+<label for="antidoping">Soggetto a vincoli, prescrizioni o procedimenti in materia di antidoping?</label>
 
 <select id="antidoping" name="antidoping" required>
     <option value="">Seleziona</option>
@@ -308,7 +308,7 @@ Le informazioni raccolte sono indispensabili per costruire un programma personal
     Per etica professionale e nel rispetto dei valori che guidano la nostra attività, non è possibile avviare programmi di allenamento con soggetti sottoposti a vincoli, prescrizioni o procedimenti in materia di antidoping.
 </div>
 
-<label>Certificato medico <u>AGONISTICO</u> in corso di validità?</label>
+<label for="certificatoMedico">Certificato medico <u>AGONISTICO</u> in corso di validità?</label>
 <select id="certificatoMedico" name="certificato_medico" required>
     <option value="">Seleziona</option>
     <option value="Si">Si</option>
@@ -343,16 +343,16 @@ La presente attività professionale non si assume alcuna responsabilità in caso
 <h2>Profilo Sportivo</h2>
 <div class="field-group">
 
-<label>Livello di Allenamento</label>
-<select name="livello" required>
+<label for="coaching-livello">Livello di Allenamento</label>
+<select id="coaching-livello" name="livello" required>
 <option value="">Seleziona</option>
 <option>Principiante</option>
 <option>Intermedio</option>
 <option>Avanzato</option>
 </select>
 
-<label>Distanza preferita di gara</label>
-<select name="distanza_preferita" required>
+<label for="coaching-distanza-preferita">Distanza preferita di gara</label>
+<select id="coaching-distanza-preferita" name="distanza_preferita" required>
 <option value="">Seleziona</option>
 <option>5 km</option>
 <option>10 km</option>
@@ -364,20 +364,20 @@ La presente attività professionale non si assume alcuna responsabilità in caso
 <option>Altro</option>
 </select>
 
-<label>Miglior tempo sulla distanza preferita (se disponibile)</label>
-<input type="text" name="tempo_personale">
+<label for="coaching-tempo-personale">Miglior tempo sulla distanza preferita (se disponibile)</label>
+<input id="coaching-tempo-personale" type="text" name="tempo_personale">
 
-<label>Aspettative dal percorso</label>
-<textarea name="aspettative" required></textarea>
+<label for="coaching-aspettative">Aspettative dal percorso</label>
+<textarea id="coaching-aspettative" name="aspettative" required></textarea>
 
-<label>Obiettivi a breve termine</label>
-<textarea name="obiettivi_breve" required></textarea>
+<label for="coaching-obiettivi-breve">Obiettivi a breve termine</label>
+<textarea id="coaching-obiettivi-breve" name="obiettivi_breve" required></textarea>
 
-<label>Obiettivi a lungo termine</label>
-<textarea name="obiettivi_lungo" required></textarea>
+<label for="coaching-obiettivi-lungo">Obiettivi a lungo termine</label>
+<textarea id="coaching-obiettivi-lungo" name="obiettivi_lungo" required></textarea>
 
-<label>Gare in programma</label>
-<textarea name="gare_programma"></textarea>
+<label for="coaching-gare-programma">Gare in programma</label>
+<textarea id="coaching-gare-programma" name="gare_programma"></textarea>
 
 </div>
 </div>
