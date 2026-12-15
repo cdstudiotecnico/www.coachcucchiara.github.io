@@ -28,18 +28,16 @@
 <meta name="ICBM" content="38.0456, 13.1164">
 
 <!-- Open Graph -->
-<meta property="og:title" content="Running Coach Online Italia | Palermo Sicilia – Dario Cucchiara">
+<meta property="og:title" content="Running Coach Online | Dario Cucchiara – Silence. Run.®">
 <meta property="og:description" content="Preparazione personalizzata 10 km, Mezza Maratona e Maratona. Running Coach Online attivo in tutta Italia con base a Palermo (Sicilia).">
 <meta property="og:image" content="https://www.coachcucchiara.it/images/intro-bg.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://www.coachcucchiara.it/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Coach Cucchiara">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Running Coach Online Italia – Palermo Sicilia">
+<meta name="twitter:title" content="Running Coach Online | Dario Cucchiara">
 <meta name="twitter:description" content="Allenamenti personalizzati per runner amatori e competitivi in tutta Italia. Metodo FIDAL.">
 <meta name="twitter:image" content="https://www.coachcucchiara.it/images/intro-bg.jpg">
 
@@ -307,6 +305,7 @@
 
 </style>
   
+<link rel="stylesheet" href="css/refinements.css?v=20261215-1">
 </head>
 
 <body id="top">
@@ -333,7 +332,7 @@
     </a>
 </div>
 
-                    <a class="s-header__menu-toggle" href="#0"><span>Menu</span></a>
+                    <a class="s-header__menu-toggle" href="#0" role="button" aria-expanded="false" aria-label="Apri menu"><span>Menu</span></a>
                 </div> <!-- end s-header__block -->
 
 <nav class="s-header__nav">    
@@ -342,7 +341,7 @@
             <a class="smoothscroll" href="#intro">Home</a>
         </li>
         <li>
-            <a class="smoothscroll" href="#about">About</a>
+            <a class="smoothscroll" href="#about">Chi sono</a>
         </li>
         <li>
             <a class="smoothscroll" href="#works">Metodo</a>
@@ -377,7 +376,7 @@
 
                     <div class="s-intro__content-text">
 
-                    <div class="s-intro__content-pretitle text-pretitle">Silence . Run .</div>
+                    <div class="s-intro__content-pretitle text-pretitle">Silence. Run.®</div>
                        
                        <h1 class="s-intro__content-title">
                        Running Coach<br>
@@ -912,81 +911,55 @@ GALLERY GARE (placeholder foto + descrizioni glightbox)
 <script src="js/main.js"></script>
 <script>
 (() => {
-    const section = document.getElementById('numbers');
-    if (!section || !('IntersectionObserver' in window) || !('matchMedia' in window)) return;
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (motion.matches) return;
-    const timers = Array.from(section.querySelectorAll('[data-result-clock]')).map(el => {
-        const label = el.textContent.trim();
-        const parts = label.split(':').map(Number);
-        return {el, label, hours: parts.length === 3, total: parts.reduce((value, part) => value * 60 + part, 0)};
-    }).filter(timer => Number.isFinite(timer.total) && timer.total > 0);
-    if (!timers.length) return;
-    const pad = val => String(val).padStart(2, '0');
-    const format = (seconds, hours) => {
-        const minutes = Math.floor(seconds / 60);
-        return (hours ? Math.floor(minutes / 60) + ':' : '') + pad(hours ? minutes % 60 : minutes) + ':' + pad(seconds % 60);
-    };
-    const observer = new IntersectionObserver(entries => {
-        if (!entries.some(entry => entry.isIntersecting)) return;
-        observer.disconnect();
-        const start = performance.now(), duration = 1100;
-        let last = -Infinity;
-        function tick(now) {
-            const progress = Math.min(1, Math.max(0, (now - start) / duration));
-            if (motion.matches || progress === 1) {
-                timers.forEach(timer => { timer.el.textContent = timer.label; });
-                return;
-            }
-            if (now - last >= 42) {
-                const eased = 1 - (1 - progress) ** 3;
-                timers.forEach(timer => { timer.el.textContent = format(Math.floor(timer.total * eased), timer.hours); });
-                last = now;
-            }
-            window.requestAnimationFrame(tick);
+  const elements = [...document.querySelectorAll('[data-result-clock]')];
+  if (!elements.length || !('IntersectionObserver' in window) || !('requestAnimationFrame' in window)) return;
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduced && reduced.matches) return;
+  const pad = n => String(n).padStart(2, '0');
+  const format = (seconds, hours) => {
+    const mins = Math.floor(seconds / 60);
+    return (hours ? pad(Math.floor(mins / 60)) + ':' : '') + pad(hours ? mins % 60 : mins) + ':' + pad(seconds % 60);
+  };
+  const clocks = new Map();
+  elements.forEach(el => {
+    const final = el.textContent.trim();
+    if (!/^\d{1,2}:\d{2}(:\d{2})?$/.test(final)) return;
+    const parts = final.split(':').map(Number);
+    const total = parts.reduce((sum, value) => sum * 60 + value, 0);
+    if (!total) return;
+    clocks.set(el, {final, total, hours:parts.length === 3});
+  });
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const el = entry.target, timer = clocks.get(el);
+      observer.unobserve(el);
+      if (!timer) return;
+      el.textContent = format(0,timer.hours);
+      let start;
+      function frame(now) {
+        if (start === undefined) start = now;
+        const p = Math.min(1, Math.max(0,(now-start-180)/3000));
+        if ((reduced && reduced.matches) || p >= 1) {
+          el.textContent = timer.final; return;
         }
-        window.requestAnimationFrame(tick);
-    }, {threshold: 0.02});
-    observer.observe(section);
+        const eased = p * p * (3 - 2 * p);
+        el.textContent = format(Math.floor(timer.total * eased),timer.hours);
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  }, {threshold:0.65});
+  clocks.forEach((timer,el) => {
+    el.textContent = format(0,timer.hours);
+    observer.observe(el);
+  });
 })();
 </script>
 
-<script>
-    if ('scrollRestoration' in history) {
-        history.scrollRestoration = 'manual';
-    }
-
-    window.onload = function () {
-        window.scrollTo(0, 0);
-    };
 
 
 
-</script>
-
-<script>
-    window.addEventListener('scroll', function() {
-        // Controlla se l'utente è vicino al fondo della pagina
-        var scrollHeight = document.documentElement.scrollHeight;  // Altezza totale della pagina
-        var scrollPosition = window.innerHeight + window.scrollY;  // Posizione attuale dello scroll
-
-        // Se l'utente ha raggiunto la fine della pagina, mostra il tasto
-        if (scrollPosition >= scrollHeight - 100) {
-            document.querySelector('.ss-go-top').style.display = "block";  // Mostra il tasto
-        } else {
-            document.querySelector('.ss-go-top').style.display = "none";  // Nascondi il tasto
-        }
-    });
-
-    // Funzione per fare uno scroll fluido fino alla parte superiore della pagina
-    document.querySelector('.ss-go-top').addEventListener('click', function(e) {
-        e.preventDefault();  // Impedisce il comportamento predefinito del link
-        window.scrollTo({
-            top: 0,  // Torna in cima alla pagina
-            behavior: 'smooth'  // Scrolla in modo fluido
-        });
-    });
-</script>
 
 
   

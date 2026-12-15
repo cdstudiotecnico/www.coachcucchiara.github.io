@@ -1,0 +1,48 @@
+/* Silence. Run. — shared responsive polish, independent of the legacy template. */
+#numbers .counter-items .num{font-variant-numeric:tabular-nums;letter-spacing:-.045em;line-height:1.15;min-height:1.15em}
+#numbers .counter-items [data-result-clock]{font:inherit;font-variant-numeric:tabular-nums;letter-spacing:inherit;margin:0;display:inline-block;white-space:nowrap}
+#numbers .counter-items__item{justify-content:flex-start;min-width:0}
+#numbers .counter-items .num{font-size:clamp(25px,3.8vw,42px)}
+#numbers .result-label{max-width:22ch}
+#numbers .counter-items__item p{max-width:30ch}
+#numbers .counter-items{grid-auto-rows:1fr}
+#libro .book-amazon-link{min-height:46px;max-width:100%}
+.s-about .text-display-title,.s-works .text-display-title,.s-footer .text-display-title{text-wrap:balance;line-height:1.16}
+.s-intro__content-btns,.s-footer__buttons{min-width:0}
+.s-footer__buttons .btn{height:auto;min-height:48px;line-height:1.4;padding:12px 16px;white-space:normal;letter-spacing:.07em;margin-bottom:12px}
+.coach-whatsapp{width:48px;height:48px}
+body.menu-is-open .coach-whatsapp,body:has(#cd-consent:not([hidden])) .coach-whatsapp{visibility:hidden}
+.coach-subpage{overflow-wrap:break-word}
+.coach-subpage *, .coach-subpage *::before,.coach-subpage *::after{box-sizing:border-box}
+.coach-subpage img{max-width:100%}
+.coach-subpage h1,.coach-subpage h2{text-wrap:balance}
+.coach-subpage a:focus-visible,.coach-subpage button:focus-visible,.coach-subpage input:focus-visible,.coach-subpage select:focus-visible,.coach-subpage textarea:focus-visible{outline:2px solid #636363;outline-offset:3px}
+.coach-candidatura-coaching .container{max-width:840px;padding:clamp(24px,5vw,58px) clamp(16px,4vw,30px) 48px}
+.coach-form-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 30px;padding-bottom:15px;border-bottom:1px solid #ddd;color:#555;font-size:13px}
+.coach-form-nav a{color:#111;text-decoration:none;padding:8px 0}
+.coach-candidatura-coaching h1{font-size:clamp(30px,5vw,46px);line-height:1.15;letter-spacing:-.02em}
+.coach-candidatura-coaching .subtitle{font-size:15px;line-height:1.65;margin:0 0 28px;color:#444}
+.coach-candidatura-coaching form{gap:20px}
+.coach-candidatura-coaching .section{min-width:0;border:1px solid #dededb;border-radius:10px;padding:clamp(17px,3vw,30px);box-shadow:0 3px 14px #00000005}
+.coach-candidatura-coaching .section h2{color:#262626;font-size:15px;line-height:1.4;letter-spacing:.06em;margin:0 0 20px}
+.coach-candidatura-coaching label{color:#444;letter-spacing:.025em;line-height:1.45;text-transform:none;font-weight:600;font-size:13px}
+.coach-candidatura-coaching input:not([type=checkbox],[type=radio],[type=hidden]),.coach-candidatura-coaching select,.coach-candidatura-coaching textarea{min-width:0;min-height:46px;font-size:16px;border:1px solid #bfbfba;border-radius:6px;color:#222}
+.coach-candidatura-coaching input:is([type=checkbox],[type=radio]){width:auto}
+.coach-candidatura-coaching .two-columns{grid-template-columns:repeat(2,minmax(0,1fr))}
+.coach-candidatura-coaching button[type=submit]{border-radius:7px;min-height:48px;line-height:1.4}
+.coach-galleria .gallery-page{padding-inline:clamp(16px,4vw,36px)}
+.coach-galleria .mySwiper{max-width:100%}
+.coach-galleria .caption{overflow-wrap:break-word;line-height:1.5}
+.coach-privacy main{max-width:800px;border-radius:10px;overflow-wrap:anywhere}
+.coach-candidatura-ricevuta{background:#f6f6f4;color:#222}
+.coach-candidatura-ricevuta main{border-color:#e1e1dc;box-shadow:0 5px 24px #00000009}
+.coach-candidatura-ricevuta main a{color:#222}
+@media(max-width:600px){
+ #numbers .counter-items .num{font-size:clamp(23px,6.6vw,32px)}
+ #numbers .counter-items__item{padding:18px 9px}
+ .coach-candidatura-coaching .two-columns{grid-template-columns:minmax(0,1fr)}
+ .coach-whatsapp{width:46px;height:46px}
+ .coach-subpage .hero-actions,.coach-subpage .cta-actions{flex-wrap:wrap}
+ .coach-subpage .hero-actions a,.coach-subpage .cta-actions a{max-width:100%;white-space:normal;min-width:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}

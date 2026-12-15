@@ -183,17 +183,16 @@
 }
 </script>
   
+<link rel="stylesheet" href="css/refinements.css?v=20261215-1">
 </head>
 
-<body>
+<body class="coach-subpage coach-galleria">
 
   <div class="gallery-page">
 
     <h1>Dalla Sicilia all'Europa</h1>
 
-<h2 style="position:absolute;left:-9999px;">
-Galleria gare running Italia Europa – Mezza Maratona, Europei Master, Trail
-</h2>
+
 
 <p style="max-width:700px;margin:0 auto 40px auto;opacity:0.8;">
 Galleria fotografica delle principali gare di running disputate in Italia e in Europa: mezze maratone internazionali, Europei Master, trail e competizioni su strada.
@@ -517,11 +516,11 @@ Berliner Halb Marathon 2026. Ritmo e controllo.. che gara!
   <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
   <script>
-    const swiper = new Swiper(".mySwiper", {
+    if (typeof Swiper !== "undefined") new Swiper(".mySwiper", {
       loop: true,
       effect: "slide",
       grabCursor: true,
-      autoplay: {
+      autoplay: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? false : {
         delay: 4000,
         disableOnInteraction: false,
       },   
@@ -533,15 +532,7 @@ Berliner Halb Marathon 2026. Ritmo e controllo.. che gara!
     });
   </script>
 
-<script>
-if ('scrollRestoration' in history) {
-    history.scrollRestoration = 'manual';
-}
 
-window.addEventListener('load', function() {
-    window.scrollTo(0, 0);
-});
-</script>
 
    
   
