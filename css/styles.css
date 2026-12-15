@@ -74,7 +74,18 @@
 /* ------------------------------------------------------------------- 
  * ## fonts 
  * ------------------------------------------------------------------- */
-@import url("https://fonts.googleapis.com/css2?family=Castoro:ital@0;1&family=Public+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&display=swap");
+@font-face{font-family:"Castoro";src:url("../fonts/castoro.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:"Castoro";src:url("../fonts/castoro-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap;}
+@font-face{font-family:"Public Sans";src:url("../fonts/public-sans.woff2") format("woff2");font-weight:300;font-style:normal;font-display:swap;}
+@font-face{font-family:"Public Sans";src:url("../fonts/public-sans-italic.woff2") format("woff2");font-weight:300;font-style:italic;font-display:swap;}
+@font-face{font-family:"Public Sans";src:url("../fonts/public-sans.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:"Public Sans";src:url("../fonts/public-sans-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap;}
+@font-face{font-family:"Public Sans";src:url("../fonts/public-sans.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap;}
+@font-face{font-family:"Public Sans";src:url("../fonts/public-sans-italic.woff2") format("woff2");font-weight:500;font-style:italic;font-display:swap;}
+@font-face{font-family:"Public Sans";src:url("../fonts/public-sans.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;}
+@font-face{font-family:"Public Sans";src:url("../fonts/public-sans-italic.woff2") format("woff2");font-weight:600;font-style:italic;font-display:swap;}
+@font-face{font-family:"Public Sans";src:url("../fonts/public-sans.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap;}
+@font-face{font-family:"Public Sans";src:url("../fonts/public-sans-italic.woff2") format("woff2");font-weight:700;font-style:italic;font-display:swap;}
 
 :root {
     --font-1: "Public Sans", Sans-serif;

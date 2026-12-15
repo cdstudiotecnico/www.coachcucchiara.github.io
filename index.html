@@ -93,12 +93,12 @@
 
     <!-- CSS
     ================================================== -->
-    <link rel="preload" as="image" imagesrcset="images/intro-bg-web-960.webp 640w, images/intro-bg-web-1600.webp 1024w" imagesizes="(max-width:900px) 100vw, 55vw" fetchpriority="high">
+    <link rel="preload" as="image" imagesrcset="images/coach-hero-640.webp 640w, images/coach-hero-768.webp 768w, images/coach-hero-1024.webp 1024w" imagesizes="(max-width:1080px) 100vw, 50vw" fetchpriority="high">
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="fonts/castoro.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- favicons
     ================================================== -->
@@ -108,6 +108,9 @@
     <link rel="manifest" href="site.webmanifest">
 
 <style>
+@font-face{font-family:"Cormorant Garamond";src:url("fonts/cormorant-garamond.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:"Cormorant Garamond";src:url("fonts/cormorant-garamond.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap;}
+@font-face{font-family:"Cormorant Garamond";src:url("fonts/cormorant-garamond.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;}
 /* Homepage: responsive layout and contact shortcuts. */
 .tm { font-size: .55em; position: relative; top: -.25em; }
 .coach-whatsapp {
@@ -402,9 +405,9 @@
             </div> <!-- s-intro__content -->
 
             <div class="s-intro__content-media">                               
-                <img src="images/intro-bg-web-1600.webp" 
+                <img src="images/coach-hero-1024.webp" 
 alt="Running coach online in Italia durante preparazione mezza maratona"
-loading="eager" fetchpriority="high" decoding="async" srcset="images/intro-bg-web-960.webp 640w, images/intro-bg-web-1600.webp 1024w" sizes="(max-width:900px) 100vw, 55vw" width="1024" height="1536">
+loading="eager" fetchpriority="high" decoding="async" srcset="images/coach-hero-640.webp 640w, images/coach-hero-768.webp 768w, images/coach-hero-1024.webp 1024w" sizes="(max-width:1080px) 100vw, 50vw" width="1024" height="1536">
             </div> <!-- s-intro__content-media -->                
 
             <div class="s-intro__scroll-down">
