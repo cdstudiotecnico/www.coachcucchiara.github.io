@@ -1,5 +1,15 @@
 # Coach Cucchiara – Silence. Run.®
 
-Sito ufficiale: https://www.coachcucchiara.it/
+Sito statico su [www.coachcucchiara.it](https://www.coachcucchiara.it/), pubblicato da GitHub Pages da `main` (cartella radice). Non rimuovere `CNAME`, il file di verifica Google, la configurazione consenso o gli URL già indicizzati. Questo sito non usa Apache: il file storico `.htaccess` non configura GitHub Pages.
 
-Sito statico pubblicato tramite GitHub Pages. Conservare il file CNAME, il file di verifica Google, la configurazione del consenso e il modulo di candidatura.
+## Controlli
+
+- `python3 _checks/check-site.py`: HTML, ID/ancoraggi, link e immagini responsive, canonical e sitemap.
+- Il workflow [Site quality](.github/workflows/site-quality.yml) usa Chromium mobile su un server locale: prova menu, preferenze cookie, candidatura e caricamento copertina. Blocca richieste esterne e invii; non crea candidature di prova.
+- Le copertine WebP sono derivate dagli originali (420/780 px, banner 1050 px), che restano ai loro URL come fallback. Le favicon PNG hanno le dimensioni dichiarate, mantenendo i nomi pubblici.
+
+## Pubblicazione: migrazione non attiva
+
+Il [modello di deploy subordinato ai test](_checks/pages-deploy.example.yml) non è attivo. Prima di attivarlo, un amministratore deve controllare in **Settings → Pages** la sorgente corrente, il dominio `www.coachcucchiara.it` e HTTPS, annotare l'ultimo commit servito e verificare il flusso su uno staging. Solo dopo si attiva il workflow da `main` e si imposta GitHub Actions come sorgente, senza modificare il DNS e conservando il dominio nelle impostazioni. Non basta il file `CNAME` per configurare il dominio nel nuovo flusso.
+
+Dopo il passaggio, verificare home, candidatura, libero accesso al modulo senza inviarlo, sitemap, dominio e HTTPS. Se non funziona, ripristinare **Deploy from a branch → main / (root)**, lasciare invariato il dominio e, se necessario, ripristinare il commit precedente con un revert. Prima della migrazione i test segnalano problemi, ma non bloccano ancora il deploy.

@@ -1,0 +1,42 @@
+# Inactive until copied into .github/workflows and Pages Settings are migrated.
+name: Deploy Pages after quality checks
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: coach-pages
+  cancel-in-progress: false
+jobs:
+  quality:
+    uses: ./.github/workflows/site-quality.yml
+  package:
+    needs: quality
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Package website only
+        run: |
+          mkdir public
+          cp -- *.html *.js CNAME robots.txt sitemap.xml humans.txt site.webmanifest *.png *.ico public/
+          cp -r -- css fonts images js public/
+          test "$(cat public/CNAME)" = www.coachcucchiara.it
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'public'
+  deploy:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
