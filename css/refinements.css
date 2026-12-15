@@ -46,3 +46,7 @@ body.menu-is-open .coach-whatsapp,body:has(#cd-consent:not([hidden])) .coach-wha
  .coach-subpage .hero-actions a,.coach-subpage .cta-actions a{max-width:100%;white-space:normal;min-width:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}
+
+/* Mobile audit: footer contrast */
+.s-footer .attention-getter,.s-footer__legal,.s-footer__legal p,.s-footer .footer-copy{color:#d4d6d4}
+.s-footer .link-list a,.s-footer__legal a{color:#eee}

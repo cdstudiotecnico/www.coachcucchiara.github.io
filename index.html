@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="it-IT" class="no-js">
 <head>
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self' https://formspree.io; upgrade-insecure-requests">
   <script src="privacy-consent.js" data-gtm="GTM-PX8LLZXB" data-analytics="yes"></script>
 
 
@@ -306,6 +307,8 @@
 </style>
   
 <link rel="stylesheet" href="css/refinements.css?v=20261215-1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preload" as="image" href="images/intro-bg.jpg" fetchpriority="high">
 </head>
 
 <body id="top">
@@ -405,7 +408,7 @@
             <div class="s-intro__content-media">                               
                 <img src="images/intro-bg.jpg" 
 alt="Running coach online in Italia durante preparazione mezza maratona"
-loading="eager">
+loading="eager" fetchpriority="high" decoding="async">
             </div> <!-- s-intro__content-media -->                
 
             <div class="s-intro__scroll-down">

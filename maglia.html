@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
+  <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'; form-action 'self' https://formspree.io; upgrade-insecure-requests">
   <script src="privacy-consent.js" data-gtm="GTM-PX8LLZXB" data-analytics="yes"></script>
 
 
@@ -712,6 +713,7 @@ a {
 </script>
 
 <link rel="stylesheet" href="css/refinements.css?v=20261215-1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
 </head>
 
 <body class="coach-subpage coach-maglia">
@@ -754,7 +756,7 @@ a {
 </div>
 
 <div class="hero-card">
-    <img src="images/shirt-team.PNG" alt="Maglia ufficiale Team Cucchiara fronte e retro">
+    <img src="images/shirt-team.PNG" alt="Maglia ufficiale Team Cucchiara fronte e retro" fetchpriority="high" decoding="async">
     <div class="hero-card-caption">
         Fronte essenziale con la scritta <strong>Listen</strong>. Retro con <strong>Team Cucchiara</strong>,
         runner e firma <strong>Silence. Run.</strong>
