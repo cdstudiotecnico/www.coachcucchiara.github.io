@@ -181,6 +181,107 @@
 @media (prefers-reduced-motion: reduce) {
     .fade-in-delayed { opacity: 1; transform: none; animation: none; }
 }
+
+/* Primary coaching action: prominent without the template's fixed button sizes. */
+.s-intro__content-btns {
+    display:flex; flex-direction:column; align-items:flex-start;
+    gap:13px; width:100%; min-width:0; max-width:420px;
+}
+.coaching-main-cta {
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    box-sizing:border-box; width:100%; max-width:400px; min-width:0;
+    min-height:58px; padding:15px 20px; margin:0;
+    background:#101010; color:#fff; border:1px solid #fff; border-radius:5px;
+    font:600 clamp(14px,1.7vw,17px)/1.35 var(--font-1,Arial,sans-serif);
+    letter-spacing:.02em; text-transform:none; text-decoration:none;
+    box-shadow:0 6px 18px rgba(0,0,0,.19);
+    transition:background-color .2s,color .2s,border-color .2s;
+}
+.coaching-main-cta span { min-width:0; overflow-wrap:anywhere; }
+.coaching-main-cta svg { flex:0 0 22px; }
+.coaching-main-cta:hover, .coaching-main-cta:focus-visible { color:#101010; background:#fff; border-color:#101010; }
+.coaching-main-cta:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+.coaching-cta-secondary { display:flex; flex-wrap:wrap; gap:8px; width:100%; min-width:0; }
+.coaching-secondary-link {
+    display:flex; align-items:center; justify-content:center; flex:1 1 125px;
+    min-width:0; min-height:44px; padding:9px 10px; box-sizing:border-box;
+    border:1px solid currentColor; border-radius:4px; color:inherit;
+    font:500 13px/1.35 var(--font-1,Arial,sans-serif);
+    text-align:center; text-decoration:none; overflow-wrap:anywhere;
+}
+.coaching-secondary-link:hover, .coaching-secondary-link:focus-visible { text-decoration:underline; }
+.s-footer__buttons .coaching-footer-cta {
+    width:100%; max-width:none; background:#fff; color:#151515; border-color:#fff;
+    justify-content:center; gap:14px; margin-bottom:12px;
+}
+.s-footer__buttons .coaching-footer-cta:hover,
+.s-footer__buttons .coaching-footer-cta:focus-visible { background:#151515; color:#fff; border-color:#fff; }
+
+/* Book CTA: separate commercial path, compact and responsive. */
+#libro .book-action { display:flex; justify-content:center; margin:clamp(20px,4vw,36px) auto 0; min-width:0; }
+#libro .book-amazon-link {
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    max-width:100%; min-width:0; min-height:48px; box-sizing:border-box;
+    padding:12px clamp(16px,4vw,28px); border:1px solid currentColor; border-radius:4px;
+    color:var(--color-3-dark,#202020); background:transparent;
+    font:600 14px/1.35 var(--font-1,Arial,sans-serif);
+    letter-spacing:.025em; text-transform:none; text-align:center; text-decoration:none;
+    white-space:normal; overflow-wrap:anywhere; transition:background-color .2s,color .2s;
+}
+#libro .book-amazon-link svg { flex:0 0 17px; }
+#libro .book-amazon-link:hover, #libro .book-amazon-link:focus-visible { background:#202020; color:#fff; border-color:#202020; }
+#libro .book-amazon-link:focus-visible { outline:2px solid #444; outline-offset:4px; }
+
+/* Athletic results: no oversized mobile numbers. */
+#numbers.s-numbers { padding:clamp(38px,6vw,78px) 0; }
+#numbers .results-heading { margin:0 auto 24px; padding:0 20px; text-align:center; }
+#numbers .results-heading h2 {
+    margin:0; color:var(--color-3-dark,#202020); font:600 clamp(21px,3vw,30px)/1.2 var(--font-1,Arial,sans-serif);
+}
+#numbers .counter-items {
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:clamp(12px,2vw,24px); width:calc(100% - 40px); max-width:1120px;
+    margin:0 auto; padding:0; box-sizing:border-box;
+}
+#numbers .counter-items__item {
+    width:auto; min-width:0; max-width:none; margin:0; padding:clamp(14px,2vw,24px) 10px;
+    text-align:center; box-sizing:border-box; border:1px solid rgba(0,0,0,.13); border-radius:6px;
+}
+#numbers .counter-items .num {
+    display:block; font-size:clamp(29px,3.8vw,46px); line-height:1.08; letter-spacing:-.04em;
+    font-weight:500; font-variant-numeric:tabular-nums; margin:0 0 9px;
+    white-space:normal; overflow-wrap:anywhere;
+}
+#numbers .counter-items__item h5 {
+    font-size:14px; line-height:1.35; font-weight:600; margin:0 0 7px; letter-spacing:0;
+    overflow-wrap:anywhere;
+}
+#numbers .counter-items__item p {
+    font-size:13px; line-height:1.5; margin:0; overflow-wrap:anywhere;
+}
+@media (max-width:1080px) {
+    .s-intro__content-btns { align-items:center; margin:24px auto 0; max-width:360px; }
+    .coaching-main-cta { min-height:56px; padding:14px 18px; font-size:16px; }
+    .coaching-secondary-link { color:#fff; background:rgba(0,0,0,.25); }
+}
+@media (max-width:1000px) {
+    #numbers .counter-items { grid-template-columns:repeat(2,minmax(0,1fr)); max-width:740px; }
+}
+@media (max-width:600px) {
+    #numbers .counter-items { width:calc(100% - 32px); gap:10px; }
+    #numbers .counter-items .num { font-size:clamp(25px,7vw,34px); }
+    #numbers .counter-items__item { padding:16px 8px; }
+    #numbers .counter-items__item h5 { font-size:13px; }
+    #numbers .counter-items__item p { font-size:12px; }
+    #libro .book-amazon-link { max-width:min(100%,290px); }
+    .s-intro__content-btns { max-width:320px; }
+    .coaching-secondary-link { font-size:12px; }
+}
+@media (max-width:340px) {
+    .coaching-secondary-link { flex-basis:100%; }
+    #numbers .counter-items .num { font-size:25px; }
+}
+
 </style>
   
 </head>
@@ -264,9 +365,14 @@
         </p>
                       
                         <div class="s-intro__content-btns">
-    <a class="smoothscroll btn btn--stroke" href="#about">CHI SONO</a>
-   <a class="btn btn--primary btn--nero" href="candidatura-coaching.html">INIZIA IL TUO PERCORSO</a>
-    <a class="btn btn--stroke" href="https://amzn.eu/d/0ioAhDFX" aria-label="Scopri il libro Silence. Run. su Amazon">LIBRO AMAZON</a>
+    <a class="coaching-main-cta" href="candidatura-coaching.html">
+        <span>Inizia il tuo percorso</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <div class="coaching-cta-secondary">
+        <a class="smoothscroll coaching-secondary-link" href="#about">Chi sono</a>
+        <a class="coaching-secondary-link" href="https://amzn.eu/d/0ioAhDFX" aria-label="Scopri il libro Silence. Run. su Amazon">Il libro su Amazon</a>
+    </div>
                         </div> <!-- s-intro__content-btns -->   
 
                     </div> <!-- s-intro__content-text -->   
@@ -512,9 +618,10 @@ IL LIBRO
                 È una visione più umana, più consapevole e più vera dello sport e della vita.
             </p>
 
-            <div style="text-align:center; margin-top:40px;">
-                <a href="https://amzn.eu/d/0ioAhDFX" class="btn btn--stroke btn--large">
-                    Scopri Silence. Run. su Amazon
+            <div class="book-action">
+                <a href="https://amzn.eu/d/0ioAhDFX" class="book-amazon-link" aria-label="Scopri il libro Silence. Run. su Amazon">
+                    <span>Scopri su Amazon</span>
+                    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
             </div>
 
@@ -527,8 +634,8 @@ IL LIBRO
 <!-- ==================================================
 NUMERI (grandi)
 ================================================== -->
-<section id="numbers" class="s-numbers">
-
+<section id="numbers" class="s-numbers" aria-labelledby="results-title">
+    <div class="results-heading"><h2 id="results-title">I miei risultati</h2></div>
     <div class="row counter-items">
 
         <div class="column counter-items__item">
@@ -608,8 +715,9 @@ GALLERY GARE (placeholder foto + descrizioni glightbox)
 
                         <div class="row s-footer__buttons">
 
-                <a href="candidatura-coaching.html" class="btn btn--primary btn--large u-fullwidth">
-                 Compila Form Candidatura
+                <a href="candidatura-coaching.html" class="coaching-main-cta coaching-footer-cta">
+                    <span>Inizia il tuo percorso</span>
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 </a>
 
                 <a href="maglia.html" class="btn btn--stroke btn--large u-fullwidth">T-Shirt "Silence. Run."
