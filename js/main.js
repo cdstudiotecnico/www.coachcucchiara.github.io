@@ -22,6 +22,7 @@
             html.classList.remove('ss-preload');
             html.classList.add('ss-loaded');
             
+            setTimeout(() => { siteBody.classList.add('ss-show'); preloader.style.display = 'none'; }, 1000);
             preloader.addEventListener('transitionend', function afterTransition(e) {
                 if (e.target.matches('#preloader'))  {
                     siteBody.classList.add('ss-show');
@@ -88,7 +89,9 @@
         toggleButton.addEventListener('click', function(e) {
             e.preventDefault();
             toggleButton.classList.toggle('is-clicked');
-            siteBody.classList.toggle('menu-is-open');
+            const open = siteBody.classList.toggle('menu-is-open');
+            toggleButton.setAttribute('aria-expanded', String(open));
+            toggleButton.setAttribute('aria-label', open ? 'Chiudi menu' : 'Apri menu');
         });
 
         mainNavWrap.querySelectorAll('.s-header__nav a').forEach(function(link) {
@@ -97,8 +100,10 @@
 
                 // at 900px and below
                 if (window.matchMedia('(max-width: 900px)').matches) {
-                    toggleButton.classList.toggle('is-clicked');
-                    siteBody.classList.toggle('menu-is-open');
+                    toggleButton.classList.remove('is-clicked');
+                    siteBody.classList.remove('menu-is-open');
+                    toggleButton.setAttribute('aria-expanded','false');
+                    toggleButton.setAttribute('aria-label','Apri menu');
                 }
             });
         });
@@ -109,6 +114,8 @@
             if (window.matchMedia('(min-width: 901px)').matches) {
                 if (siteBody.classList.contains('menu-is-open')) siteBody.classList.remove('menu-is-open');
                 if (toggleButton.classList.contains('is-clicked')) toggleButton.classList.remove('is-clicked');
+                toggleButton.setAttribute('aria-expanded','false');
+                toggleButton.setAttribute('aria-label','Apri menu');
             }
         });
 
@@ -136,6 +143,8 @@
                 const sectionHeight = current.offsetHeight;
                 const sectionTop = current.offsetTop - 50;
                 const sectionId = current.getAttribute('id');
+                const navLink = [...document.querySelectorAll('.s-header__nav a')].find(a => a.getAttribute('href') === '#' + sectionId);
+                if (!navLink) return;
             
                /* If our current scroll position enters the space where current section 
                 * on screen is, add .current class to parent element(li) of the thecorresponding 
@@ -144,9 +153,9 @@
                 * an selector
                 */
                 if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
-                    document.querySelector('.s-header__nav a[href*=' + sectionId + ']').parentNode.classList.add('current');
+                    navLink.parentNode.classList.add('current');
                 } else {
-                    document.querySelector('.s-header__nav a[href*=' + sectionId + ']').parentNode.classList.remove('current');
+                    navLink.parentNode.classList.remove('current');
                 }
             });
         }
@@ -158,6 +167,7 @@
     * ------------------------------------------------------ */ 
     const ssGLightbox = function() {
 
+        if (typeof GLightbox === 'undefined' || !document.querySelector('.glightbox')) return;
         const lightbox = GLightbox({
             selector: '.glightbox',
             zoomable: false,
@@ -178,6 +188,7 @@
     * ------------------------------------------------------ */ 
     const ssSwiper = function() {
 
+        if (typeof Swiper === 'undefined' || !document.querySelector('.s-testimonials__slider')) return;
         const testimonialsSwiper = new Swiper('.s-testimonials__slider', {
 
             slidesPerView: 1,
@@ -282,6 +293,7 @@
 
         const triggers = document.querySelectorAll('.smoothscroll');
         
+        if (typeof MoveTo === 'undefined' || !triggers.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         const moveTo = new MoveTo({
             tolerance: 0,
             duration: 1200,
@@ -307,6 +319,7 @@
         ssGLightbox();
         ssSwiper();
         ssAlertBoxes();
+        ssBackToTop();
         ssMoveTo();
 
     })();
