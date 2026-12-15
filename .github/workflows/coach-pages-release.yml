@@ -83,11 +83,26 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Reject stale releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          head=$(curl --silent --show-error --fail --max-time 25 \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/git/ref/heads/main" | \
+            python3 -c 'import json, sys; print(json.load(sys.stdin)["object"]["sha"])')
+          if [ "$head" != "$GITHUB_SHA" ]; then
+            echo "::error::Release commit is not the current main HEAD; no publication is allowed."
+            exit 1
+          fi
       - uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
         id: deployment
