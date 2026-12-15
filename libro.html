@@ -18,11 +18,12 @@
 <!-- Open Graph -->
 <meta property="og:title" content="Silence. Run. Il Libro">
 <meta property="og:description" content="Il primo libro di Dario Cucchiara. Un viaggio dentro corsa, disciplina, silenzio e presenza.">
-<meta property="og:image" content="https://www.coachcucchiara.it/images/frontelibro.png">
-<meta property="og:image:secure_url" content="https://www.coachcucchiara.it/images/frontelibro.png">
+<meta property="og:image" content="https://www.coachcucchiara.it/images/libro-cover.PNG">
+<meta property="og:image:secure_url" content="https://www.coachcucchiara.it/images/libro-cover.PNG">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Copertina di Silence. Run. di Dario Cucchiara">
+<meta property="og:image:width" content="1536">
+<meta property="og:image:height" content="1024">
 <meta property="og:url" content="https://www.coachcucchiara.it/libro.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Coach Cucchiara">
@@ -30,8 +31,8 @@
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Silence. Run. Il Libro">
-<meta name="twitter:description" content="Ascolta. Scegli. Diventa.">
-<meta name="twitter:image" content="https://www.coachcucchiara.it/images/frontelibro.png">
+<meta name="twitter:description" content="Il libro di Dario Cucchiara sulla corsa e su ciò che ci insegna ad ascoltare.">
+<meta name="twitter:image" content="https://www.coachcucchiara.it/images/libro-cover.PNG">
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
@@ -314,6 +315,26 @@ body {
         font-size: 34px;
     }
 }
+.book-hero-actions {
+    display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+    margin:24px 0 0;
+}
+.book-hero-actions .book-action {
+    display:inline-flex; align-items:center; justify-content:center;
+    min-height:46px; padding:9px 16px; border:1px solid #252525;
+    border-radius:7px; color:#202020; background:transparent;
+    text-decoration:none; font:600 1rem/1.35 Inter,system-ui,sans-serif;
+    cursor:pointer; box-sizing:border-box;
+}
+.book-hero-actions .book-action[hidden] { display:none; }
+.book-hero-actions .book-action-primary { color:#fff; background:#151515; }
+.book-hero-actions .book-action-primary:hover { background:#343434; border-color:#343434; }
+.book-hero-actions .book-action-share:hover { background:#e9e9e9; }
+.book-hero-actions .book-action:focus-visible { outline:2px solid #303030; outline-offset:3px; }
+.book-share-status { margin:7px 0 0; font-size:.9rem; }
+.book-share-status:empty { display:none; }
+.book-privacy { margin-left:14px; }
+@media (max-width:850px) { .book-hero-actions { justify-content:center; } }
 </style>
 
 <script type="application/ld+json">
@@ -355,6 +376,12 @@ body {
             <div class="claim">
     ASCOLTA. SCEGLI. <span class="red">DIVENTA.</span>
 </div>
+
+            <div class="book-hero-actions">
+                <a class="book-action book-action-primary" href="https://www.amazon.it/Silence-Run-Ascolta-Scegli-Diventa/dp/B0H2Z5KTJM" rel="noreferrer">Scopri su Amazon <span aria-hidden="true">&nbsp;↗</span></a>
+                <button class="book-action book-action-share" type="button" id="book-share" hidden>Condividi</button>
+            </div>
+            <p class="book-share-status" id="book-share-status" role="status"></p>
         </div>
 
         <div class="hero-image">
@@ -518,11 +545,36 @@ body {
 
     <div class="back-home">
         <a href="/">← Ritorna alla Home</a>
+        <a class="book-privacy" href="privacy.html">Privacy e cookie</a>
     </div>
 
 </div>
 
 <script>
+(() => {
+    const button = document.getElementById('book-share');
+    const status = document.getElementById('book-share-status');
+    const url = document.querySelector('link[rel="canonical"]').href;
+    if (!navigator.share && !navigator.clipboard?.writeText) return;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+        status.textContent = '';
+        if (navigator.share) {
+            try {
+                await navigator.share({ title: 'Silence. Run. | Dario Cucchiara', url });
+                return;
+            } catch (error) {
+                if (error.name === 'AbortError') return;
+            }
+        }
+        try {
+            await navigator.clipboard.writeText(url);
+            status.textContent = 'Link copiato.';
+        } catch {
+            status.textContent = 'Puoi copiare il link dalla barra degli indirizzi.';
+        }
+    });
+})();
 if ('scrollRestoration' in history) {
     history.scrollRestoration = 'manual';
 }
