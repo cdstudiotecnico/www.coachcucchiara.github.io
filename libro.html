@@ -334,23 +334,12 @@ body {
 </head>
 
 <body>
-
-<body>
 <div class="container">
     <div class="brand">Dario Cucchiara</div>
     <div class="motto">Silence. Run.<span class="tm">™</span></div>
     <div class="language-switch">
 
-    <select class="language-select" onchange="if(this.value) window.location.href=this.value;">
-        <option value="libro.html" selected>Italiano</option>
-        <option value="libro-fr.html">Français</option>
-        <option value="libro-en.html">English</option>
-        <option value="libro-es.html">Español</option>
-        <option value="libro-de.html">Deutsch</option>
-        <option value="libro-ja.html">日本語</option>
-        <option value="libro-ar.html">العربية</option>
-      
-    </select>
+    <nav class="edition-languages" aria-label="Lingua della pagina" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:12px auto;font-size:.92em;line-height:1.55"><a href="libro.html" hreflang="it" lang="it" aria-current="page" style="color:inherit;text-underline-offset:.2em;font-weight:700">Italiano</a><a href="libro-fr.html" hreflang="fr" lang="fr" style="color:inherit;text-underline-offset:.2em;">Français</a><a href="libro-en.html" hreflang="en" lang="en" style="color:inherit;text-underline-offset:.2em;">English</a></nav>
 
 </div>
     <section class="hero">
