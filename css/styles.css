@@ -4223,7 +4223,7 @@ td:last-child {
     color           : var(--color-gray-15);
 }
 
-.s-footer h5 {
+.s-footer h3 {
     color     : white;
     margin-top: 0;
 }
@@ -4698,7 +4698,7 @@ html {
         gap: 100px;
     }
 
-    .s-footer__site-links h5 {
+    .s-footer__site-links h3 {
         font-size: 0.95rem;
         letter-spacing: 2px;
         text-transform: uppercase;
