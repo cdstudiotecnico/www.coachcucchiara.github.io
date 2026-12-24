@@ -11,11 +11,17 @@ function plan({distance,target,basis='net',delay=0,strategy=0,mode='km5'}){
  const marks=[];for(let i=1;i*step<distance-1e-8;i++)marks.push(i*step);
  if(!marks.some(x=>Math.abs(x-half)<1e-8))marks.push(half);
  marks.push(distance);marks.sort((a,b)=>a-b);
- let prev=0,last=0;
- const rows=marks.map(km=>{const officialFinish=Math.abs(km-distance)<1e-8;const e=officialFinish?net:Math.round(elapsed(km));const segment=e-prev;
- const row={km,display:km/factor,isHalf:Math.abs(km-half)<1e-8,finish:officialFinish,net:e,gun:e+delay,segment,pace:Math.round((elapsed(km)-elapsed(last))/(km-last)*factor),delta:e-Math.round(net*km/distance)};
- prev=e;last=km;return row});
- return {distance,net,gun:net+delay,delay,strategy,unit,factor,avg:Math.round(net/distance*factor),first:Math.round(t1),second:net-Math.round(t1),firstPace:Math.round(t1/half*factor),secondPace:Math.round(t2/half*factor),uniformHalf:Math.round(net/2),rows};
+ let prev=0;
+ const first=Math.round(t1),uniformHalf=Math.round(net/2);
+ const rows=marks.map(km=>{
+ const officialFinish=Math.abs(km-distance)<1e-8,isHalf=Math.abs(km-half)<1e-8;
+ // Keep the summary, the splits and the export on the same rounded second.
+ const even=officialFinish?net:isHalf?uniformHalf:Math.round(net*km/distance);
+ const e=officialFinish?net:isHalf?first:strategy===0?even:Math.round(elapsed(km));
+ const segment=e-prev;
+ const row={km,display:km/factor,isHalf,finish:officialFinish,net:e,gun:e+delay,segment,pace:Math.round((km<=half?t1:t2)/half*factor),delta:e-even};
+ prev=e;return row});
+ return {distance,net,gun:net+delay,delay,strategy,unit,factor,avg:Math.round(net/distance*factor),first,second:net-first,firstPace:Math.round(t1/half*factor),secondPace:Math.round(t2/half*factor),uniformHalf,rows};
 }
 function time(t){const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=t%60;return (h?h+':':'')+(h?String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')}
 function signed(t){return t===0?'0:00':(t>0?'+':'−')+time(Math.abs(t))}
@@ -57,6 +63,8 @@ if(typeof document!=='undefined'){
  $('settings').addEventListener('submit',e=>{e.preventDefault();render()});
  ['distance','custom','h','m','s','delay','basis','strategy','split'].forEach(id=>$(id).addEventListener('input',render));
  $('lang').onclick=()=>{lang=lang==='it'?'en':'it';document.documentElement.lang=lang;
+ document.querySelector('nav').setAttribute('aria-label',lang==='it'?'Navigazione':'Navigation');
+ $('lang').lang=lang==='it'?'en':'it';
  document.querySelectorAll('[data-i]').forEach(x=>x.textContent=T[lang][x.dataset.i]);$('lang').textContent=lang==='it'?'EN':'IT';$('lang').setAttribute('aria-label',lang==='it'?'Switch to English':'Passa all’italiano');render()};
  $('copy').onclick=async()=>{if(current)try{await navigator.clipboard.writeText(copyText);$('status').textContent=T[lang].copied}catch{$('status').textContent=T[lang].noCopy}};
  $('download').onclick=()=>{if(!current)return;const url=URL.createObjectURL(new Blob([csv(current)],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='silence-run-pace-card.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);$('status').textContent=T[lang].downloaded};
