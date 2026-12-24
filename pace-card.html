@@ -15,16 +15,33 @@
 <link rel="icon" type="image/png" href="favicon-32x32.png">
 <link rel="stylesheet" href="css/pace-card.css">
 <script defer src="js/pace-card.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Pace Card | Silence. Run.",
+  "url": "https://www.coachcucchiara.it/pace-card.html",
+  "applicationCategory": "SportsApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "JavaScript",
+  "inLanguage": [
+    "it",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "description": "Calcolatore gratuito dei passaggi di gara in chilometri o miglia, con tempo netto, tempo dallo sparo e strategie di ritmo."
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main" data-i="skip">Vai al contenuto</a>
-<header class="site"><div class="wrap topbar"><a href="/" class="brand">Silence<span>.</span> Run<span>.</span><small>COACH CUCCHIARA</small></a><nav aria-label="Navigazione"><a href="/" data-i="home">Home</a><a href="/#works" data-i="method">Metodo</a><a href="pace-card.html" aria-current="page">Pace Card</a><button type="button" class="lang" id="lang" aria-label="Switch to English">EN</button></nav></div></header>
+<header class="site"><div class="wrap topbar"><a href="/" class="brand">Silence<span>.</span> Run<span>.</span><small>COACH CUCCHIARA</small></a><nav aria-label="Navigazione"><a href="/" data-i="home">Home</a><a href="/#works" data-i="method">Metodo</a><a href="pace-card.html" aria-current="page">Pace Card</a><button type="button" class="lang" id="lang" lang="en" aria-label="Switch to English">EN</button></nav></div></header>
 <main id="main" class="wrap">
 <header class="hero"><p class="eyebrow" data-i="eyebrow">STRUMENTI PER LA CORSA · GRATUITO</p><h1>Pace Card<span>.</span></h1><p class="lead" data-i="lead">Non inseguire soltanto un tempo. Conosci ogni passaggio.</p><p class="muted" data-i="intro">Costruisci la tua strategia, confronta due metà di gara e porta con te una scheda semplice da leggere.</p></header>
 <noscript><p class="panel">Attiva JavaScript per utilizzare il calcolatore / Enable JavaScript to use the calculator.</p></noscript>
-<section class="layout" aria-label="Configuratore">
+<section class="layout" aria-labelledby="configTitle">
 <div class="panel controls">
-<h2 data-i="configure">Imposta la gara</h2>
+<h2 id="configTitle" data-i="configure">Imposta la gara</h2>
 <form id="settings">
 <label for="distance" data-i="distance">Distanza ufficiale o personalizzata</label>
 <select id="distance"><option value="5">5 km</option><option value="10">10 km</option><option value="15">15 km</option><option value="21.0975" selected data-i="half">Mezza maratona · 21,0975 km</option><option value="30">30 km</option><option value="42.195" data-i="marathon">Maratona · 42,195 km</option><option value="50">50 km</option><option value="100">100 km</option><option value="custom" data-i="custom">Personalizzata</option></select>
@@ -46,9 +63,9 @@
 </section>
 <section class="panel output" id="result">
 <div class="card-heading"><div><p class="eyebrow">SILENCE. RUN. · RACE DAY</p><h2 id="cardTitle" data-i="card">La tua scheda</h2><p id="cardMeta" class="muted"></p></div><div class="actions"><button id="copy" type="button" data-i="copy">Copia</button><button id="download" type="button" data-i="download">Scarica CSV</button><button id="print" type="button" data-i="print">Stampa / PDF</button></div></div>
-<p id="status" role="status"></p><div class="table-wrap" role="region" aria-label="Race splits" tabindex="0"><table><thead><tr><th scope="col" data-i="mark">Passaggio</th><th scope="col" data-i="netSplit">Netto</th><th scope="col" data-i="clockSplit">Sparo</th><th scope="col" data-i="segment">Tratto</th><th scope="col" data-i="segmentPace">Passo tratto</th><th scope="col" data-i="difference">Δ uniforme</th></tr></thead><tbody id="rows"></tbody></table></div><p class="hint" data-i="rounding">I tempi progressivi sono arrotondati al secondo; l'arrivo coincide sempre con l'obiettivo. L'ultimo tratto può essere frazionario. Δ positivo = più tardi dell'uniforme.</p>
+<p id="status" role="status"></p><div class="table-wrap" role="region" aria-labelledby="cardTitle" tabindex="0"><table><thead><tr><th scope="col" data-i="mark">Passaggio</th><th scope="col" data-i="netSplit">Netto</th><th scope="col" data-i="clockSplit">Sparo</th><th scope="col" data-i="segment">Tratto</th><th scope="col" data-i="segmentPace">Passo tratto</th><th scope="col" data-i="difference">Δ uniforme</th></tr></thead><tbody id="rows"></tbody></table></div><p class="hint" data-i="rounding">I tempi progressivi sono arrotondati al secondo; l'arrivo coincide sempre con l'obiettivo. L'ultimo tratto può essere frazionario. Δ positivo = più tardi dell'uniforme.</p>
 </section>
-<section class="panel method" aria-label="Approfondimento"><div><p class="eyebrow" data-i="coachKicker">IL METODO SILENCE. RUN.</p><h2 data-i="coachTitle">Il tempo è un riferimento. Il corpo è la guida.</h2><p data-i="coachText">Una tabella non è una prescrizione. Il percorso individuale considera il livello reale, l'allenamento, il recupero e gli obiettivi.</p><a class="primary cta" id="coachLink" href="candidatura-coaching.html" data-i="coachLink">Scopri il Running Coaching a pagamento</a><p class="hint" data-i="coachScope">Coaching online in Italia. Gli strumenti gratuiti non richiedono registrazione.</p></div></section>
+<section class="panel method" aria-labelledby="methodTitle"><div><p class="eyebrow" data-i="coachKicker">IL METODO SILENCE. RUN.</p><h2 id="methodTitle" data-i="coachTitle">Il tempo è un riferimento. Il corpo è la guida.</h2><p data-i="coachText">Una tabella non è una prescrizione. Il percorso individuale considera il livello reale, l'allenamento, il recupero e gli obiettivi.</p><a class="primary cta" id="coachLink" href="candidatura-coaching.html" data-i="coachLink">Scopri il Running Coaching a pagamento</a><p class="hint" data-i="coachScope">Coaching online in Italia. Gli strumenti gratuiti non richiedono registrazione.</p></div></section>
 <p class="disclaimer" data-i="disclaimer">Questo strumento esegue soltanto calcoli di tempo e distanza. Non stima la tua capacità, non tiene conto di dislivello, condizioni ambientali, soste o salute e non sostituisce le indicazioni del coach o del medico. I dati inseriti sono elaborati nel browser, senza invio, memorizzazione o tracciamento di questa pagina.</p>
 </main><footer><div class="wrap"><a class="brand" href="/">Silence<span>.</span> Run<span>.</span></a><p>© 2026 Dario Cucchiara · <a href="privacy.html" data-i="privacy">Privacy e cookie</a></p></div></footer>
 </body></html>

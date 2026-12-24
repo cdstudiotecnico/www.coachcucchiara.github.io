@@ -3,6 +3,29 @@ const { chromium, devices } = require("playwright");
 const base = process.env.SMOKE_URL || "http://127.0.0.1:4173";
 const origin = new URL(base).origin;
 
+const {plan,csv}=require("../js/pace-card.js");
+let count=0;
+for (const distance of [1,5,10,15,21.0975,30,42.195,50,73.43,100])
+for (const target of [6213,12601,14400,25851,172799])
+for (const mode of ["km1","km5","mi1","mi5"])
+for (const basis of ["gun","net"])
+for (const delay of [0,61,3600])
+for (const strategy of [-4,-2,0,2,4]) {
+  const race=plan({distance,target,mode,basis,delay,strategy});
+  const mid=race.rows.find(x=>x.isHalf);
+  assert.equal(race.rows.filter(x=>x.isHalf).length,1);
+  assert.equal(mid.net,race.first);
+  assert.equal(mid.delta,race.first-race.uniformHalf);
+  assert.equal(race.first+race.second,race.net);
+  assert.equal(race.rows.at(-1)[basis],target);
+  assert.equal(race.rows.reduce((sum,x)=>sum+x.segment,0),race.net);
+  assert.ok(race.rows.every(x=>x.segment>=0 && x.gun===x.net+delay && (strategy!==0 || x.delta===0)));
+  const lines=csv(race).split("\r\n");
+  assert.equal(+lines[race.rows.indexOf(mid)+1].split(";")[1],race.first);
+  count++;
+}
+console.log(count+" race plans checked");
+
 (async () => {
   const browser = await chromium.launch({ headless: true });
   const blockedPosts = [];
@@ -41,18 +64,36 @@ const origin = new URL(base).origin;
     await page.locator("#intro").getByRole("link", { name: "Inizia il tuo percorso" }).click();
     await page.waitForURL(url => url.pathname === "/candidatura-coaching.html");
     await page.locator("#coachingForm #coaching-nome").waitFor();
+    await page.locator("#coaching-peso").fill("70.5");
+    assert.ok(await page.locator("#coaching-peso").evaluate(el=>el.validity.valid));
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 
     await page.goto(base + "/libro.html", { waitUntil: "load" });
     const cover = page.locator(".hero-image img");
     assert.match(await cover.evaluate(img => img.currentSrc), /book-it-cover-\d+\.webp$/);
     assert.ok(await cover.evaluate(img => img.complete && img.naturalWidth > 0));
+    for (const [file,lang] of [["libro","it"],["libro-fr","fr"],["libro-en","en"]]) {
+      await page.goto(base+"/"+file+".html", {waitUntil:"load"});
+      const data=JSON.parse(await page.locator('script[type="application/ld+json"]').first().textContent());
+      assert.equal(data.inLanguage,lang);
+      assert.equal(data.image,await page.locator('meta[property="og:image"]').getAttribute("content"));
+      assert.ok(data.image.endsWith(await page.locator(".hero-image img").getAttribute("src")));
+      assert.equal(await page.locator('a.amazon-button[href="#"]').count(),0);
+      assert.equal(await page.locator('a.amazon-button[href^="https://"]').count(),5);
+      assert.ok(await page.locator(".hero-image img").evaluate(img=>img.naturalWidth>0));
+    }
     // Pace Card: dedicated page, mathematical scenarios and privacy-preserving outputs.
     await page.goto(base, { waitUntil: "load" });
     await page.getByRole("button", { name: "Apri menu" }).click();
     await page.locator("#menu-coach").getByRole("link", { name: "Pace Card", exact: true }).click();
     await page.waitForURL(url => url.pathname === "/pace-card.html");
     await page.locator("#net").waitFor();
+    await page.locator("#distance").selectOption("21.0975");
+    await page.locator("#h").fill("1");
+    await page.locator("#m").fill("43");
+    await page.locator("#s").fill("33");
+    assert.equal(await page.locator("#first").textContent(),"51:47");
+    assert.equal(await page.locator("#rows tr.mid td").first().textContent(),"51:47");
     await page.locator("#distance").selectOption("10");
     await page.locator("#h").fill("0");
     await page.locator("#m").fill("50");
