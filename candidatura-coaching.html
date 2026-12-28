@@ -148,6 +148,31 @@ form {
     margin-top: 6px;
 }
 
+#guida-campi {
+    min-width: 0;
+    padding: 12px;
+    background: #f5f5f2;
+    border-radius: 8px;
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+#guida-campi p { margin: 0; }
+#primo-campo {
+    max-width: 100%;
+    min-height: 46px;
+    margin-top: 8px;
+    padding: 10px 14px;
+    font: inherit;
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    color: #222;
+    background: #fff;
+}
+#guida-campi[hidden], #primo-campo[hidden] { display: none; }
+
 #guida-invio {
     margin: 0;
     line-height: 1.5;
@@ -489,6 +514,10 @@ La presente attività professionale non si assume alcuna responsabilità in caso
 <input type="hidden" name="_subject" value="Nuova candidatura Running Coaching">
 
 <div style="margin:20px 0;font-size:14px;line-height:1.5"><label style="display:flex;align-items:flex-start;gap:10px;font-size:14px"><input type="checkbox" name="consenso_dati_salute" value="si" required style="appearance:auto;width:20px;height:20px;flex:none;margin:3px 0"> <span class="coaching-health-consent-text">Acconsento espressamente al trattamento delle informazioni relative alla salute e all’idoneità fisica che comunico, esclusivamente per valutare la candidatura e predisporre un percorso di coaching adeguato. Posso revocare il consenso contattando il titolare. Ho letto l’<a href="privacy.html" target="_blank" rel="noopener noreferrer" aria-label="informativa privacy (si apre in una nuova scheda)" title="Si apre in una nuova scheda">informativa privacy</a>.</span></label></div>
+<div id="guida-campi" hidden>
+    <p id="sezioni-incomplete"></p>
+    <button id="primo-campo" type="button" aria-describedby="sezioni-incomplete">Vai al primo campo da verificare</button>
+</div>
 <p id="guida-invio" role="status" hidden>Con i requisiti indicati non è possibile inviare la candidatura. <a href="#requisiti-coaching">Torna alla sezione 4 per leggere le condizioni</a>.</p>
 <p id="cd-form-status" role="status" aria-live="polite" tabindex="-1"></p>
 <button type="submit">
@@ -527,6 +556,36 @@ Mezza Maratona, Maratona, Ultramaratona e Trail attraverso disciplina, monitorag
     const form=document.getElementById('coachingForm'), button=form.querySelector('button[type="submit"]');
     const physical=document.getElementById('problemiFisici'), food=document.getElementById('problemiAlimentari'), cert=document.getElementById('certificatoMedico'), anti=document.getElementById('antidoping'), signature=document.getElementById('firmaCertificato');
     const byId=id=>document.getElementById(id); let sending=false;
+    const guide=byId('guida-campi'), summary=byId('sezioni-incomplete'), jump=byId('primo-campo');
+    const sections=Array.from(form.querySelectorAll('.section'));
+    function updateGuide(){
+      guide.hidden=button.disabled;
+      if(guide.hidden)return;
+      const pending=Array.from(form.elements).filter(field=>field.willValidate &&
+        (!field.validity.valid || (field===signature && !signature.value.trim())));
+      const numbers=sections.map((section,i)=>pending.some(field=>section.contains(field))?i+1:null).filter(Boolean);
+      let text='Campi obbligatori compilati. Controlla i dati prima di inviare.';
+      if(numbers.length){
+        text=numbers.length===1?'Verifica la sezione '+numbers[0]+'.':'Verifica le sezioni '+numbers.join(', ')+'.';
+      }else if(pending.length){
+        text='Controlla il consenso finale.';
+      }
+      if(summary.textContent!==text)summary.textContent=text;
+      jump.hidden=!pending.length;
+      return pending[0];
+    }
+    jump.addEventListener('click',()=>{
+      const field=updateGuide();
+      if(!field)return;
+      field.focus();
+      field.scrollIntoView({block:'center'});
+      if(!field.validity.valid && !field.validity.valueMissing)field.reportValidity();
+      if(field===signature && !signature.value.trim())showSignatureError();
+    });
+    form.addEventListener('input',updateGuide);
+    form.addEventListener('change',updateGuide);
+    form.addEventListener('focusin',updateGuide);
+    window.addEventListener('pageshow',refresh);
     function refresh(){
       for(const [field,id] of [[physical,'dettagliFisici'],[food,'dettagliAlimentari']]) {const el=byId(id);el.classList.toggle('hidden',field.value!=='Si');el.disabled=field.value!=='Si';}
       byId('avvisoCertificato').classList.toggle('hidden',cert.value!=='No');byId('dichiarazioneCertificato').classList.toggle('hidden',cert.value!=='Si');signature.required=cert.value==='Si';signature.disabled=cert.value!=='Si';
@@ -535,9 +594,15 @@ Mezza Maratona, Maratona, Ultramaratona e Trail attraverso disciplina, monitorag
       byId('guida-invio').hidden=!blocked;
       button.disabled=sending||blocked;
       button.style.opacity=button.disabled?'0.5':'1';button.style.cursor=button.disabled?'not-allowed':'pointer';
+      updateGuide();
     }
     [physical,food,cert,anti].forEach(el=>el.addEventListener('change',refresh));refresh();
     const signatureError=byId('firma-avviso'), status=byId('cd-form-status');
+    function showSignatureError(){
+      signature.setAttribute('aria-invalid','true');
+      signatureError.textContent='Inserisci nome e cognome per firmare la dichiarazione.';
+      signature.focus();
+    }
     function clearSignatureError(){
       signature.removeAttribute('aria-invalid');
       signatureError.textContent='';
@@ -554,9 +619,7 @@ Mezza Maratona, Maratona, Ultramaratona e Trail attraverso disciplina, monitorag
       e.preventDefault();
       if(sending||cert.value!=='Si'||anti.value!=='No'||!form.reportValidity())return;
       if(!signature.value.trim()){
-        signature.setAttribute('aria-invalid','true');
-        signatureError.textContent='Inserisci nome e cognome per firmare la dichiarazione.';
-        signature.focus();
+        showSignatureError();
         return;
       }
       clearSignatureError();
