@@ -332,7 +332,9 @@ La presente attività professionale non si assume alcuna responsabilità in caso
         type="text" 
         id="firmaCertificato" 
         name="firma_autodichiarazione condizioni fisiche, anti-doping e certificato medico"
+        aria-describedby="firma-avviso"
         placeholder="Inserisci nome e cognome">
+    <div id="firma-avviso" role="alert" style="color:#a4141e"></div>
 </div>
 
 <div id="avvisoCertificato" class="hidden" style="color:#c62828; font-size:14px; margin-top:10px;">
@@ -386,14 +388,14 @@ La presente attività professionale non si assume alcuna responsabilità in caso
 
 <input type="hidden" name="_subject" value="Nuova candidatura Running Coaching">
 
-<div style="margin:20px 0;font-size:14px;line-height:1.5"><label style="display:flex;align-items:flex-start;gap:10px;font-size:14px"><input type="checkbox" name="consenso_dati_salute" value="si" required style="appearance:auto;width:20px;height:20px;flex:none;margin:3px 0"> <span class="coaching-health-consent-text">Acconsento espressamente al trattamento delle informazioni relative alla salute e all’idoneità fisica che comunico, esclusivamente per valutare la candidatura e predisporre un percorso di coaching adeguato. Posso revocare il consenso contattando il titolare. Ho letto l’<a href="privacy.html">informativa privacy</a>.</span></label></div>
-<p id="cd-form-status" role="status" aria-live="polite"></p>
+<div style="margin:20px 0;font-size:14px;line-height:1.5"><label style="display:flex;align-items:flex-start;gap:10px;font-size:14px"><input type="checkbox" name="consenso_dati_salute" value="si" required style="appearance:auto;width:20px;height:20px;flex:none;margin:3px 0"> <span class="coaching-health-consent-text">Acconsento espressamente al trattamento delle informazioni relative alla salute e all’idoneità fisica che comunico, esclusivamente per valutare la candidatura e predisporre un percorso di coaching adeguato. Posso revocare il consenso contattando il titolare. Ho letto l’<a href="privacy.html" target="_blank" rel="noopener noreferrer" aria-label="informativa privacy (si apre in una nuova scheda)" title="Si apre in una nuova scheda">informativa privacy</a>.</span></label></div>
+<p id="cd-form-status" role="status" aria-live="polite" tabindex="-1"></p>
 <button type="submit">
 Invia al Coach
 </button>
 
     <p class="back-home">
-    <a href="privacy.html">Privacy Policy</a>
+    <a href="privacy.html" target="_blank" rel="noopener noreferrer" aria-label="Privacy Policy (si apre in una nuova scheda)" title="Si apre in una nuova scheda">Privacy Policy</a>
 </p>
 
     <section class="seo-text">
@@ -430,11 +432,46 @@ Mezza Maratona, Maratona, Ultramaratona e Trail attraverso disciplina, monitorag
       byId('avvisoAntidoping').classList.toggle('hidden',anti.value!=='Si');button.disabled=sending||cert.value==='No'||anti.value==='Si';button.style.opacity=button.disabled?'0.5':'1';button.style.cursor=button.disabled?'not-allowed':'pointer';
     }
     [physical,food,cert,anti].forEach(el=>el.addEventListener('change',refresh));refresh();
+    const signatureError=byId('firma-avviso'), status=byId('cd-form-status');
+    function clearSignatureError(){
+      signature.removeAttribute('aria-invalid');
+      signatureError.textContent='';
+    }
+    signature.addEventListener('input',clearSignatureError);
+    cert.addEventListener('change',clearSignatureError);
+    function showFailure(message){
+      sending=false;
+      refresh();
+      status.textContent=message;
+      status.focus();
+    }
     form.addEventListener('submit',async e=>{
-      e.preventDefault();if(sending||cert.value!=='Si'||anti.value!=='No'||!signature.value.trim()||!form.reportValidity())return;
-      const status=byId('cd-form-status');sending=true;refresh();status.textContent='Invio in corso…';
-      try{const response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});if(!response.ok)throw new Error('Invio non riuscito');status.textContent='Candidatura ricevuta.';let target='candidatura-ricevuta.html';try{if(typeof window.CDPrivacy?.markSuccess==='function'){target=window.CDPrivacy.markSuccess('coaching_application_success',target)||target;}}catch(_){}form.reset();location.assign(target);}
-      catch(_){sending=false;refresh();status.textContent='Invio non riuscito. Controlla la connessione e riprova.';}
+      e.preventDefault();
+      if(sending||cert.value!=='Si'||anti.value!=='No'||!form.reportValidity())return;
+      if(!signature.value.trim()){
+        signature.setAttribute('aria-invalid','true');
+        signatureError.textContent='Inserisci nome e cognome per firmare la dichiarazione.';
+        signature.focus();
+        return;
+      }
+      clearSignatureError();
+      sending=true;
+      refresh();
+      status.textContent='Invio in corso…';
+      let response;
+      try{
+        response=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+      }catch(_){
+        showFailure('Invio non confermato. Controlla la connessione prima di riprovare.');
+        return;
+      }
+      if(!response.ok){
+        if(response.status===422)showFailure('Il modulo non è stato accettato. Controlla i dati inseriti e riprova.');
+        else if(response.status===429)showFailure('Troppi tentativi di invio. Attendi qualche minuto prima di riprovare.');
+        else showFailure('Il servizio non ha accettato la candidatura. Riprova più tardi.');
+        return;
+      }
+      status.textContent='Candidatura ricevuta.';let target='candidatura-ricevuta.html';try{if(typeof window.CDPrivacy?.markSuccess==='function'){target=window.CDPrivacy.markSuccess('coaching_application_success',target)||target;}}catch(_){}form.reset();location.assign(target);
     });
   });
 
