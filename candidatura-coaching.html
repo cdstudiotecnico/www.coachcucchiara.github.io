@@ -148,6 +148,16 @@ form {
     margin-top: 6px;
 }
 
+#guida-invio {
+    margin: 0;
+    line-height: 1.5;
+    padding: 12px;
+    border-left: 3px solid currentColor;
+}
+#guida-invio a { color: inherit; text-decoration: underline; }
+#guida-invio[hidden] { display: none; }
+#requisiti-coaching { scroll-margin-top: 20px; }
+
 #cd-form-status {
     line-height: 1.5;
     margin: 0;
@@ -359,7 +369,7 @@ button:hover {
 </div>
 
 <div class="section">
-<h2><span class="section-step">4 di 5</span> Idoneità fisica, condizioni e requisiti etici</h2>
+<h2 id="requisiti-coaching" tabindex="-1"><span class="section-step">4 di 5</span> Idoneità fisica, condizioni e requisiti etici</h2>
 <div class="field-group">
 
 <label for="problemiFisici">Hai problemi fisici?</label>
@@ -479,6 +489,7 @@ La presente attività professionale non si assume alcuna responsabilità in caso
 <input type="hidden" name="_subject" value="Nuova candidatura Running Coaching">
 
 <div style="margin:20px 0;font-size:14px;line-height:1.5"><label style="display:flex;align-items:flex-start;gap:10px;font-size:14px"><input type="checkbox" name="consenso_dati_salute" value="si" required style="appearance:auto;width:20px;height:20px;flex:none;margin:3px 0"> <span class="coaching-health-consent-text">Acconsento espressamente al trattamento delle informazioni relative alla salute e all’idoneità fisica che comunico, esclusivamente per valutare la candidatura e predisporre un percorso di coaching adeguato. Posso revocare il consenso contattando il titolare. Ho letto l’<a href="privacy.html" target="_blank" rel="noopener noreferrer" aria-label="informativa privacy (si apre in una nuova scheda)" title="Si apre in una nuova scheda">informativa privacy</a>.</span></label></div>
+<p id="guida-invio" role="status" hidden>Con i requisiti indicati non è possibile inviare la candidatura. <a href="#requisiti-coaching">Torna alla sezione 4 per leggere le condizioni</a>.</p>
 <p id="cd-form-status" role="status" aria-live="polite" tabindex="-1"></p>
 <button type="submit">
 Invia al Coach
@@ -519,7 +530,11 @@ Mezza Maratona, Maratona, Ultramaratona e Trail attraverso disciplina, monitorag
     function refresh(){
       for(const [field,id] of [[physical,'dettagliFisici'],[food,'dettagliAlimentari']]) {const el=byId(id);el.classList.toggle('hidden',field.value!=='Si');el.disabled=field.value!=='Si';}
       byId('avvisoCertificato').classList.toggle('hidden',cert.value!=='No');byId('dichiarazioneCertificato').classList.toggle('hidden',cert.value!=='Si');signature.required=cert.value==='Si';signature.disabled=cert.value!=='Si';
-      byId('avvisoAntidoping').classList.toggle('hidden',anti.value!=='Si');button.disabled=sending||cert.value==='No'||anti.value==='Si';button.style.opacity=button.disabled?'0.5':'1';button.style.cursor=button.disabled?'not-allowed':'pointer';
+      byId('avvisoAntidoping').classList.toggle('hidden',anti.value!=='Si');
+      const blocked=cert.value==='No'||anti.value==='Si';
+      byId('guida-invio').hidden=!blocked;
+      button.disabled=sending||blocked;
+      button.style.opacity=button.disabled?'0.5':'1';button.style.cursor=button.disabled?'not-allowed':'pointer';
     }
     [physical,food,cert,anti].forEach(el=>el.addEventListener('change',refresh));refresh();
     const signatureError=byId('firma-avviso'), status=byId('cd-form-status');
