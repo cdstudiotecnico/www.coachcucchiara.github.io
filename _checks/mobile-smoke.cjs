@@ -82,44 +82,25 @@ console.log(count+" race plans checked");
       assert.equal(await page.locator('a.amazon-button[href^="https://"]').count(),5);
       assert.ok(await page.locator(".hero-image img").evaluate(img=>img.naturalWidth>0));
     }
-    // Publications: mobile menu, source links, chronology, and desktop visibility.
+    // Retired publication archive: verify no menu/sitemap entry or served page.
     await page.goto(base, { waitUntil: "load" });
     await page.getByRole("button", { name: "Apri menu" }).click();
-    await page.locator("#menu-coach").getByRole("link", { name: "Pubblicazioni", exact: true }).click();
-    await page.waitForURL(url => url.pathname === "/pubblicazioni.html");
-    assert.equal(await page.getByRole("heading", { name: "Pubblicazioni", exact: true }).count(),1);
-    const archive=page.getByRole("navigation",{name:"Sezioni dell’archivio"});
-    assert.equal(await archive.getByRole("link").count(),3);
-    for(const id of ["libri-list","pubblicazioni-list","interviste-list"]){
-      assert.ok(await page.locator("#"+id+" .entry").count()>0,"Sezione archivio vuota: "+id);
-    }
-    await archive.getByRole("link",{name:"Interviste",exact:true}).click();
-    assert.equal(new URL(page.url()).hash,"#interviste");
-    assert.equal(await page.locator("#rassegna-list, #menzioni").count(),0);
-    assert.ok(await page.locator("#interviste-list .entry").count()>=3,"Interviste verificate mancanti");
-    assert.equal(await page.locator('#interviste-list a[href="https://www.instagram.com/storytime_ufficiale/reel/DYEjqqPMpIM/"]').count(),1);
-
-    const cq=page.locator("#pubblicazioni-list .entry").filter({has:page.getByRole("heading",{name:"Correre in silenzio: ascoltare prima di contare",exact:true})});
-    assert.equal(await cq.locator("a[href*='coursequebec.com']").count(),3);
-    for (const list of await page.locator("main .timeline").all()) {
-      const dates=await list.locator("time").evaluateAll(items=>items.map(item=>item.dateTime));
-      assert.deepEqual(dates,[...dates].sort().reverse());
-    }
-    for (const width of [320,390]) {
-      await page.setViewportSize({width,height:740});
-      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth), true);
-    }
+    assert.equal(await page.locator('#menu-coach a[href*="pubblicazioni"]').count(),0);
+    assert.equal(await page.locator("#menu-coach").getByRole("link", {name:"Pubblicazioni",exact:true}).count(),0);
+    const retired=await page.request.get(base+"/pubblicazioni.html");
+    assert.ok([404,410].includes(retired.status()),"Retired archive still served");
+    const map=await page.request.get(base+"/sitemap.xml");
+    assert.ok(map.ok());
+    assert.ok(!(await map.text()).includes("/pubblicazioni.html"),"Retired archive in sitemap");
     await page.goto(base, { waitUntil: "load" });
     for (const width of [901,1024,1280,1440]) {
       await page.setViewportSize({width,height:900});
-      const pubLink=page.locator("#menu-coach").getByRole("link", {name:"Pubblicazioni",exact:true});
-      const box=await pubLink.boundingBox();
-      assert.ok(box && box.x>=0 && box.x+box.width<=width,"Publication link outside "+width+"px viewport");
+      assert.equal(await page.locator('#menu-coach a[href*="pubblicazioni"]').count(),0);
       const end=await page.locator("#menu-coach").getByRole("link",{name:"Contatti",exact:true}).boundingBox();
       assert.ok(end && end.x+end.width<=width,"Last menu link outside "+width+"px viewport");
     }
     await page.setViewportSize(devices["iPhone 13"].viewport);
-    console.log("Pubblicazioni: navigazione mobile/desktop, fonti, ordine cronologico e 320px");
+    console.log("Retired archive: no navigation/sitemap link, URL absent, desktop menu intact");
     // Pace Card: dedicated page, mathematical scenarios and privacy-preserving outputs.
     await page.goto(base, { waitUntil: "load" });
     await page.getByRole("button", { name: "Apri menu" }).click();
