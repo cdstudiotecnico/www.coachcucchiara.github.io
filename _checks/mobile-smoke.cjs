@@ -88,6 +88,14 @@ console.log(count+" race plans checked");
     await page.locator("#menu-coach").getByRole("link", { name: "Pubblicazioni", exact: true }).click();
     await page.waitForURL(url => url.pathname === "/pubblicazioni.html");
     assert.equal(await page.getByRole("heading", { name: "Pubblicazioni", exact: true }).count(),1);
+    const archive=page.getByRole("navigation",{name:"Sezioni dell’archivio"});
+    assert.equal(await archive.getByRole("link").count(),3);
+    for(const id of ["libri-list","pubblicazioni-list","rassegna-list"]){
+      assert.ok(await page.locator("#"+id+" .entry").count()>0,"Sezione archivio vuota: "+id);
+    }
+    await archive.getByRole("link",{name:"Rassegna stampa e riconoscimenti",exact:true}).click();
+    assert.equal(new URL(page.url()).hash,"#menzioni");
+
     const cq=page.locator("#pubblicazioni-list .entry").filter({has:page.getByRole("heading",{name:"Correre in silenzio: ascoltare prima di contare",exact:true})});
     assert.equal(await cq.locator("a[href*='coursequebec.com']").count(),3);
     for (const list of await page.locator("main .timeline").all()) {
