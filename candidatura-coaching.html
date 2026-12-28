@@ -86,9 +86,81 @@ form {
     color: #777;
 }
 
-.field-group {
+.field-group,
+.two-columns > div {
     display: grid;
-    gap: 18px;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 6px;
+    min-width: 0;
+}
+
+.field-group > label:not(:first-child) {
+    margin-top: 10px;
+}
+
+#coachingForm .section label {
+    font-size: 14px;
+    letter-spacing: normal;
+}
+
+#coachingForm .section h2 {
+    display: flex;
+    align-items: baseline;
+    overflow-wrap: anywhere;
+    gap: 10px;
+    margin-bottom: 16px;
+    text-transform: none;
+    letter-spacing: normal;
+    font-size: 17px;
+}
+
+.section-step {
+    flex: none;
+    white-space: nowrap;
+    background: #f0f0ec;
+    color: #333;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.optional {
+    font-weight: 400;
+    color: #555;
+    font-size: 14px;
+}
+
+.hidden + .optional {
+    display: none;
+}
+
+#coachingForm :is(input, select, textarea) {
+    scroll-margin-top: 4rem;
+}
+
+#coachingForm textarea {
+    min-height: 6rem;
+    line-height: 1.45;
+}
+
+#coachingForm #firmaCertificato {
+    margin-top: 6px;
+}
+
+#cd-form-status {
+    line-height: 1.5;
+    margin: 0;
+}
+
+.coach-candidatura-coaching .subtitle p {
+    margin: 10px 0;
+}
+
+.coach-candidatura-coaching .subtitle .form-guide {
+    line-height: 1.5;
+    padding-left: 12px;
+    border-left: 3px solid #bfbfba;
 }
 
 .two-columns {
@@ -143,6 +215,21 @@ button:hover {
 }
 
 @media (max-width: 768px) {
+    .coach-candidatura-coaching .coach-form-nav {
+        margin-bottom: 16px;
+        padding-bottom: 8px;
+    }
+    .coach-candidatura-coaching .container .subtitle {
+        margin-bottom: 18px;
+        line-height: 1.5;
+    }
+    #coachingForm {
+        gap: 16px;
+    }
+    #coachingForm .section {
+        overflow-wrap: anywhere;
+        padding: 16px 14px;
+    }
     .container {
         padding: 48px 16px 80px;
     }
@@ -199,15 +286,16 @@ button:hover {
 <h1>Candidatura Running Coaching Online</h1>
 
 <div class="subtitle">
-<p>Preparazione atletica per la corsa con un piano personalizzato per 5 km, 10 km, mezza maratona, maratona e trail. Il programma si adatta ai tuoi obiettivi, al tempo che hai a disposizione e ai tuoi progressi.</p>
-<p>Il coaching è a pagamento, online in tutta Italia e in presenza a Partinico (PA), secondo le modalità concordate. Dario valuta ogni candidatura personalmente.</p>
-<p><strong>Prima di compilare</strong><br>Tieni a portata di mano i tuoi dati anagrafici e le informazioni sui tuoi allenamenti. Per candidarti servono un certificato medico agonistico in corso di validità e le dichiarazioni sui requisiti etici del servizio.</p>
+<p>Dario valuta personalmente ogni candidatura. Il coaching è a pagamento, online in tutta Italia o in presenza a Partinico (PA).</p>
+<p>Il piano per 5 km, 10 km, mezza maratona, maratona, ultra o trail si adatta ai tuoi obiettivi, al tempo disponibile e ai progressi.</p>
+<p><strong>Prima di iniziare</strong><br>Prepara i dati anagrafici, il codice fiscale e le informazioni sui tuoi allenamenti. Servono un certificato medico agonistico valido e le dichiarazioni sui requisiti etici del servizio.</p>
+<p class="form-guide" id="form-guide">Il modulo ha 5 sezioni. Puoi saltare i campi indicati come facoltativi.</p>
 </div>
 
-<form id="coachingForm" action="https://formspree.io/f/mojnwygb" method="POST">
+<form id="coachingForm" aria-describedby="form-guide" action="https://formspree.io/f/mojnwygb" method="POST">
 
 <div class="section">
-<h2>Dati Anagrafici</h2>
+<h2><span class="section-step">1 di 5</span> Dati anagrafici</h2>
 <div class="field-group">
 
 <label for="coaching-nome">Nome e Cognome</label>
@@ -241,7 +329,7 @@ button:hover {
 </div>
 
 <div class="section">
-<h2>Dati Fisici</h2>
+<h2><span class="section-step">2 di 5</span> Dati fisici</h2>
 <div class="two-columns">
 <div>
 <label for="coaching-altezza">Altezza (cm)</label>
@@ -255,7 +343,7 @@ button:hover {
 </div>
 
 <div class="section">
-<h2>Disponibilità Allenamento</h2>
+<h2><span class="section-step">3 di 5</span> Disponibilità per gli allenamenti</h2>
 <div class="field-group">
 
 <label for="coaching-giorni-settimana">Giorni disponibili a settimana</label>
@@ -271,7 +359,7 @@ button:hover {
 </div>
 
 <div class="section">
-<h2>Idoneità Fisica, Condizioni e Requisiti Etici</h2>
+<h2><span class="section-step">4 di 5</span> Idoneità fisica, condizioni e requisiti etici</h2>
 <div class="field-group">
 
 <label for="problemiFisici">Hai problemi fisici?</label>
@@ -281,7 +369,8 @@ button:hover {
 <option value="Si">Si</option>
 </select>
 
-<textarea aria-label="Descrivi eventuali problematiche fisiche" id="dettagliFisici" name="dettagli_fisici" placeholder="Descrivi eventuali problematiche fisiche" class="hidden"></textarea>
+<textarea aria-label="Descrivi eventuali problematiche fisiche" id="dettagliFisici" aria-describedby="dettagliFisici-nota" name="dettagli_fisici" placeholder="Descrivi eventuali problematiche fisiche" class="hidden"></textarea>
+<span class="optional" id="dettagliFisici-nota">Descrizione facoltativa</span>
 
 <label for="problemiAlimentari">Hai problematiche alimentari?</label>
 <select id="problemiAlimentari" name="problemi_alimentari" required>
@@ -290,7 +379,8 @@ button:hover {
 <option value="Si">Si</option>
 </select>
 
-<textarea aria-label="Descrivi eventuali problematiche alimentari" id="dettagliAlimentari" name="dettagli_alimentari" placeholder="Descrivi eventuali problematiche alimentari" class="hidden"></textarea>
+<textarea aria-label="Descrivi eventuali problematiche alimentari" id="dettagliAlimentari" aria-describedby="dettagliAlimentari-nota" name="dettagli_alimentari" placeholder="Descrivi eventuali problematiche alimentari" class="hidden"></textarea>
+<span class="optional" id="dettagliAlimentari-nota">Descrizione facoltativa</span>
 
 <label for="antidoping">Soggetto a vincoli, prescrizioni o procedimenti in materia di antidoping?</label>
 
@@ -344,7 +434,7 @@ La presente attività professionale non si assume alcuna responsabilità in caso
 </div>
 
 <div class="section">
-<h2>Profilo Sportivo</h2>
+<h2><span class="section-step">5 di 5</span> Profilo sportivo</h2>
 <div class="field-group">
 
 <label for="coaching-livello">Livello di Allenamento</label>
@@ -368,7 +458,7 @@ La presente attività professionale non si assume alcuna responsabilità in caso
 <option>Altro</option>
 </select>
 
-<label for="coaching-tempo-personale">Miglior tempo sulla distanza preferita (se disponibile)</label>
+<label for="coaching-tempo-personale">Miglior tempo sulla distanza preferita <span class="optional">(facoltativo)</span></label>
 <input id="coaching-tempo-personale" type="text" name="tempo_personale">
 
 <label for="coaching-aspettative">Aspettative dal percorso</label>
@@ -380,7 +470,7 @@ La presente attività professionale non si assume alcuna responsabilità in caso
 <label for="coaching-obiettivi-lungo">Obiettivi a lungo termine</label>
 <textarea id="coaching-obiettivi-lungo" name="obiettivi_lungo" required></textarea>
 
-<label for="coaching-gare-programma">Gare in programma</label>
+<label for="coaching-gare-programma">Gare in programma <span class="optional">(facoltativo)</span></label>
 <textarea id="coaching-gare-programma" name="gare_programma"></textarea>
 
 </div>
