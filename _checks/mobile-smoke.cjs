@@ -90,11 +90,14 @@ console.log(count+" race plans checked");
     assert.equal(await page.getByRole("heading", { name: "Pubblicazioni", exact: true }).count(),1);
     const archive=page.getByRole("navigation",{name:"Sezioni dell’archivio"});
     assert.equal(await archive.getByRole("link").count(),3);
-    for(const id of ["libri-list","pubblicazioni-list","rassegna-list"]){
+    for(const id of ["libri-list","pubblicazioni-list","interviste-list"]){
       assert.ok(await page.locator("#"+id+" .entry").count()>0,"Sezione archivio vuota: "+id);
     }
-    await archive.getByRole("link",{name:"Rassegna stampa e riconoscimenti",exact:true}).click();
-    assert.equal(new URL(page.url()).hash,"#menzioni");
+    await archive.getByRole("link",{name:"Interviste",exact:true}).click();
+    assert.equal(new URL(page.url()).hash,"#interviste");
+    assert.equal(await page.locator("#rassegna-list, #menzioni").count(),0);
+    assert.ok(await page.locator("#interviste-list .entry").count()>=3,"Interviste verificate mancanti");
+    assert.equal(await page.locator('#interviste-list a[href="https://www.instagram.com/storytime_ufficiale/reel/DYEjqqPMpIM/"]').count(),1);
 
     const cq=page.locator("#pubblicazioni-list .entry").filter({has:page.getByRole("heading",{name:"Correre in silenzio: ascoltare prima di contare",exact:true})});
     assert.equal(await cq.locator("a[href*='coursequebec.com']").count(),3);
