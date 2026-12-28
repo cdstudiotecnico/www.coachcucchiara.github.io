@@ -112,6 +112,16 @@
 @font-face{font-family:"Cormorant Garamond";src:url("fonts/cormorant-garamond.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap;}
 @font-face{font-family:"Cormorant Garamond";src:url("fonts/cormorant-garamond.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap;}
 /* Homepage: responsive layout and contact shortcuts. */
+/* Mantiene leggibile il menu principale con la voce Pubblicazioni su desktop compatti. */
+@media (min-width:901px) and (max-width:1350px) {
+    .s-header__nav { margin-left:12px; }
+    .s-header__menu-links a { font-size:14px; padding-inline:7px; white-space:nowrap; }
+}
+@media (min-width:901px) and (max-width:1100px) {
+    .s-header__nav { margin-left:8px; }
+    .s-header__menu-links a { font-size:12px; padding-inline:5px; }
+    .s-header__logo .logo { font-size:20px; white-space:nowrap; }
+}
 .tm { font-size: .55em; position: relative; top: -.25em; }
 .coach-whatsapp {
     position: fixed;
@@ -363,6 +373,7 @@
     <a href="buoni-regalo.html">Buoni Regalo</a>
 </li>
         <li><a href="pace-card.html">Pace Card</a></li>
+        <li><a href="pubblicazioni.html">Pubblicazioni</a></li>
      <li>
             <a class="smoothscroll" href="#footer">Contatti</a>
         </li>
