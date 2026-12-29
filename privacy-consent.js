@@ -12,7 +12,16 @@
   gtag('consent','default',state(null));
   gtag('set','ads_data_redaction',true);
   gtag('set','allow_ad_personalization_signals',false);
-  try { const x=JSON.parse(localStorage.getItem(key)); if(x && x.version===1 && Date.now()-x.time>=0 && Date.now()-x.time<duration && typeof x.ads==='boolean' && typeof x.analytics==='boolean') choice=x; } catch (_) {}
+  function readChoice() {
+    try {
+      const x=JSON.parse(localStorage.getItem(key));
+      const age=Date.now()-x?.time;
+      if(x?.version===1 && age>=0 && age<duration &&
+         typeof x.ads==='boolean' && typeof x.analytics==='boolean') return x;
+    } catch (_) {}
+    return null;
+  }
+  choice=readChoice();
   let pending = false;
   if(config.success) {
     try {const x=JSON.parse(sessionStorage.getItem(leadKey)); sessionStorage.removeItem(leadKey); pending=!!(x && x.event===config.success && Date.now()-x.time>=0 && Date.now()-x.time<300000); } catch (_) {}
@@ -58,6 +67,24 @@
     function commit(a,b){const old=choice;choice={version:1,time:Date.now(),ads:a,analytics:hasAnalytics&&b};try{localStorage.setItem(key,JSON.stringify(choice));}catch(_){}gtag('consent','update',state(choice));clearCookies(choice);panel.hidden=true;open.focus({preventScroll:true});if(loaded&&old&&(old.ads!==choice.ads||old.analytics!==choice.analytics)){location.reload();return;}start();}
     panel.addEventListener('click',e=>{const action=e.target.dataset.action;if(action==='custom')showOptions();if(action==='reject')commit(false,false);if(action==='accept')commit(true,true);if(action==='save')commit(ads.checked,!!analytics?.checked);});
   }
-  window.addEventListener('storage',e=>{if(e.key===key||e.key===null)location.reload();});
+  window.addEventListener('storage',e=>{
+    if(e.key!==key && e.key!==null) return;
+    if(config.private!=='yes' || config.syncChoice!=='yes') {
+      location.reload();
+      return;
+    }
+    // The application form does not load tags. Sync preferences in place
+    // so a decision in the privacy tab never reloads an unfinished form.
+    choice=readChoice();
+    gtag('consent','update',state(choice));
+    clearCookies(choice || {ads:false,analytics:false});
+    const panel=document.getElementById('cd-consent');
+    if(!panel) return;
+    panel.hidden=!!choice;
+    for(const name of ['ads','analytics']) {
+      const control=panel.querySelector('#cd-'+name);
+      if(control) control.checked=!!choice?.[name];
+    }
+  });
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
