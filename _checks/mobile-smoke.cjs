@@ -68,6 +68,25 @@ console.log(count+" race plans checked");
     assert.ok(await page.locator("#coaching-peso").evaluate(el=>el.validity.valid));
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
 
+    // No form submission. Use a fresh local session to exercise a change in a second tab.
+    await page.evaluate(() => localStorage.removeItem('cd_consent_v1'));
+    await page.goto(new URL('/candidatura-coaching.html', base).href, { waitUntil: 'load' });
+    const formCookies = page.locator('#cd-consent');
+    await formCookies.waitFor({state:'visible'});
+    const notice = formCookies.locator('a[href="privacy.html"]');
+    assert.equal(await notice.getAttribute('target'), '_blank');
+    assert.match(await notice.getAttribute('rel'), /noopener/);
+    const oldDoc = await page.locator('form #coaching-nome').elementHandle();
+    const otherPage = await context.newPage();
+    await otherPage.goto(new URL('/privacy.html', base).href, {waitUntil:'load'});
+    await otherPage.locator('#cd-consent [data-action="reject"]').click();
+    await page.locator('#cd-consent[hidden]').waitFor({state:'attached', timeout:5000});
+    assert.equal(await oldDoc.evaluate(el => el.isConnected), true, 'Form must stay open');
+    await otherPage.close();
+    await oldDoc.dispose();
+    assert.equal(await page.locator("#coaching-altezza").getAttribute("step"), "any");
+    assert.equal(await page.locator("#coachingForm [required]").count(), 24);
+
     await page.goto(base + "/libro.html", { waitUntil: "load" });
     const cover = page.locator(".hero-image img");
     assert.match(await cover.evaluate(img => img.currentSrc), /book-it-cover-\d+\.webp$/);
